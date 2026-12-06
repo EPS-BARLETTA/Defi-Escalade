@@ -1,5 +1,7 @@
 import { bonus } from './bonus.js?v=8';
 
+const siteAsset = (file) => new URL(file, import.meta.url).href;
+const sitePage = (file) => new URL(file, import.meta.url).href;
 const goal = 4807;
 const main = document.querySelector('#main');
 const format = new Intl.NumberFormat('fr-FR');
@@ -58,7 +60,7 @@ function coverPage() {
     <div class="expedition-sky" aria-hidden="true"><div class="expedition-glow"></div><div class="expedition-stars"></div></div>
     <div class="expedition-shell">
       <header class="expedition-header">
-        <div class="expedition-identity"><img src="/logo-as-vauban.png" alt="" width="58" height="58"><span>AS ESCALADE <small>LYCÉE VAUBAN · LUXEMBOURG</small></span></div>
+        <div class="expedition-identity"><img src="${siteAsset('logo-as-vauban.png')}" alt="" width="58" height="58"><span>AS ESCALADE <small>LYCÉE VAUBAN · LUXEMBOURG</small></span></div>
         <span class="expedition-edition">UNE EXPÉDITION COLLECTIVE</span>
       </header>
       <section class="expedition-stage" aria-labelledby="expedition-title">
@@ -66,7 +68,7 @@ function coverPage() {
           <p class="expedition-kicker"><span class="expedition-signal"></span> LE GRAND DÉFI</p>
           <h1 id="expedition-title">DÉFI <span>ESCALADE</span><em>LES 5 CONTINENTS</em></h1>
           <p class="expedition-lead">Cinq sommets. Une seule cordée. Chaque voie gravie nous rapproche du prochain sommet.</p>
-          <div class="expedition-actions"><a class="expedition-primary" href="./mont-blanc.html">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 05 · MONT-BLANC</span></div>
+          <div class="expedition-actions"><a class="expedition-primary" href="${sitePage('mont-blanc.html')}">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 05 · MONT-BLANC</span></div>
         </div>
         <div class="expedition-mountain" role="img" aria-label="Montagne stylisée avec une voie rose qui s'anime du pied jusqu'au sommet">
           <div class="expedition-orbit orbit-one"></div><div class="expedition-orbit orbit-two"></div>
@@ -90,14 +92,14 @@ function coverPage() {
       <section class="expedition-destinations" aria-label="Les cinq sommets de l'expédition">
         <div class="expedition-destinations-heading"><span>NOTRE ITINÉRAIRE</span><span>05 SOMMETS · 05 CONTINENTS</span></div>
         <ol class="expedition-peaks">
-          <li class="is-current"><a class="expedition-peak-link" href="./mont-blanc.html"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">VOIR LE PARCOURS ↗</span></a></li>
+          <li class="is-current"><a class="expedition-peak-link" href="${sitePage('mont-blanc.html')}"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">VOIR LE PARCOURS ↗</span></a></li>
           <li><svg class="expedition-peak-art" viewBox="0 0 590 225" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration stylisée du Kilimandjaro"><defs><linearGradient id="sky-Kilimandjaro" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#153d60"/><stop offset="1" stop-color="#6c8c9a"/></linearGradient></defs><rect width="590" height="225" fill="url(#sky-Kilimandjaro)"/><path d="M235 70 Q285 65 330 75 L392 132 470 167 540 210 60 210 144 166 190 113Z" fill="#263e50"/><path d="M235 70 Q285 65 330 75 L360 110 275 102 195 119Z" fill="#eaf4f8"/><path d="M0 210 Q170 195 310 212 T590 206V225H0Z" fill="#102c42"/></svg><span class="expedition-peak-index">02 · AFRIQUE</span><strong>Kilimandjaro</strong><small>5 895 m</small></li>
           <li><svg class="expedition-peak-art" viewBox="0 0 590 225" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration stylisée du Puncak Jaya"><defs><linearGradient id="sky-Puncak Jaya" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#153d60"/><stop offset="1" stop-color="#6c8c9a"/></linearGradient></defs><rect width="590" height="225" fill="url(#sky-Puncak Jaya)"/><path d="M40 210 120 135 158 156 226 38 282 126 345 64 405 146 458 98 550 210Z" fill="#263e50"/><path d="M226 38 199 92 227 81 253 110 282 126 254 71Z" fill="#eaf4f8"/><path d="M0 210 Q170 195 310 212 T590 206V225H0Z" fill="#102c42"/></svg><span class="expedition-peak-index">03 · OCÉANIE</span><strong>Puncak Jaya</strong><small>4 884 m</small></li>
           <li><svg class="expedition-peak-art" viewBox="0 0 590 225" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration stylisée du Aconcagua"><defs><linearGradient id="sky-Aconcagua" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#153d60"/><stop offset="1" stop-color="#6c8c9a"/></linearGradient></defs><rect width="590" height="225" fill="url(#sky-Aconcagua)"/><path d="M40 210 128 165 195 94 242 112 316 52 365 98 422 115 550 210Z" fill="#263e50"/><path d="M316 52 274 98 310 87 343 109 365 98Z" fill="#eaf4f8"/><path d="M0 210 Q170 195 310 212 T590 206V225H0Z" fill="#102c42"/></svg><span class="expedition-peak-index">04 · AMÉRIQUES</span><strong>Aconcagua</strong><small>6 961 m</small></li>
           <li><svg class="expedition-peak-art" viewBox="0 0 590 225" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration stylisée du Everest"><defs><linearGradient id="sky-Everest" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#153d60"/><stop offset="1" stop-color="#6c8c9a"/></linearGradient></defs><rect width="590" height="225" fill="url(#sky-Everest)"/><path d="M40 210 145 138 220 157 307 24 370 113 410 86 550 210Z" fill="#263e50"/><path d="M307 24 264 90 300 75 331 108 370 113Z" fill="#eaf4f8"/><path d="M0 210 Q170 195 310 212 T590 206V225H0Z" fill="#102c42"/></svg><span class="expedition-peak-index">05 · ASIE</span><strong>Everest</strong><small>8 848,86 m</small></li>
         </ol>
       </section>
-      <footer class="expedition-footer"><img src="/logo-defi-mont-blanc.png" alt="Logo original Défi Mont Blanc" width="220"><span>ENSEMBLE, PLUS HAUT.</span><a href="/prof">Espace professeur</a></footer>
+      <footer class="expedition-footer"><img src="${siteAsset('logo-defi-mont-blanc.png')}" alt="Logo original Défi Mont Blanc" width="220"><span>ENSEMBLE, PLUS HAUT.</span><a href="/prof">Espace professeur</a></footer>
     </div>`;
 }
 
@@ -117,7 +119,7 @@ function publicPage(demo = false) {
       <div class="hero-inner">
         <div>
           <p class="overline">Défi collectif</p>
-          <h1 class="map-title"><img src="/logo-defi-mont-blanc.png" width="2172" height="724" alt="Défi Mont Blanc"></h1>
+          <h1 class="map-title"><img src="${siteAsset('logo-defi-mont-blanc.png')}" width="2172" height="724" alt="Défi Mont Blanc"></h1>
           <p class="intro">À chaque voie réussie, l’AS Escalade Vauban gagne des mètres pour le Mont Blanc et le ZENOS Tour.</p>
           <div class="readout"><strong id="meters">–</strong><span> / 4 807 m</span></div>
           <div class="track" role="progressbar" aria-label="Progression du défi" aria-valuemin="0" aria-valuemax="4807"><div style="width:0%"></div></div>
@@ -399,7 +401,7 @@ function counterPage() {
   main.innerHTML = `
     <div class="app-shell ${ipad ? 'ipad-counter' : ''}">
       <div class="counter-top">
-        <img class="counter-logo" src="/logo-defi-mont-blanc.png" width="2172" height="724" alt="Défi Mont Blanc">
+        <img class="counter-logo" src="${siteAsset('logo-defi-mont-blanc.png')}" width="2172" height="724" alt="Défi Mont Blanc">
         <button class="btn counter-fullscreen" type="button" id="toggle-fullscreen" aria-pressed="false">Plein écran</button>
       </div>
       <h1>Compteur de voies</h1>
