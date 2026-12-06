@@ -1,5 +1,9 @@
 name: Installer les paysages des cinq sommets
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/install-peak-photos.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -8,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Installer Pillow
+        run: python3 -m pip install --user pillow
       - name: Télécharger des photographies libres des cinq montagnes
         run: |
           python3 - <<'PY'
