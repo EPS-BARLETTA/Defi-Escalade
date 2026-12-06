@@ -128,7 +128,7 @@ function publicPage(demo = false) {
         </div>
         <figure class="figure">
           <div class="photo">
-            <img src="/voie-du-gouter.webp" width="1500" height="1215" alt="Photo annotée de la voie du Goûter, de la cabane des Rognes au sommet du Mont Blanc.">
+            <img src="${siteAsset('voie-du-gouter.webp')}" width="1500" height="1215" alt="Photo annotée de la voie du Goûter, de la cabane des Rognes au sommet du Mont Blanc.">
             <svg viewBox="0 0 720 583" preserveAspectRatio="none" aria-hidden="true">
               <path id="trail" class="route" d="M 178 577 L 141 569 L 104 563 L 88 552 L 105 529 L 125 507 L 143 476 L 154 456 L 177 448 L 192 437 L 193 420 L 188 403 L 195 390 L 210 381 L 212 366 L 211 341 L 208 319 L 202 297 L 194 278 L 188 268 L 211 260 L 244 256 L 273 255 L 299 244 L 320 223 L 349 202 L 379 186 L 410 172 L 432 157 L 458 136 L 477 122 L 499 112 L 512 94 L 530 78 L 520 69 L 505 60"/>
               <circle id="pin" class="pin" cx="178" cy="577" r="6" hidden/>
