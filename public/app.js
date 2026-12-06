@@ -68,7 +68,7 @@ function coverPage() {
           <p class="expedition-kicker"><span class="expedition-signal"></span> LE GRAND DÉFI</p>
           <h1 id="expedition-title">DÉFI <span>ESCALADE</span><em>LES 5 CONTINENTS</em></h1>
           <p class="expedition-lead">Cinq sommets. Une seule cordée. Chaque voie gravie nous rapproche du prochain sommet.</p>
-          <div class="expedition-actions"><a class="expedition-primary" href="${sitePage('mont-blanc.html')}">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 05 · MONT-BLANC</span></div>
+          <div class="expedition-actions"><a class="expedition-primary" href="${sitePage('index.html?suivi=1')}">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 05 · MONT-BLANC</span></div>
         </div>
         <div class="expedition-mountain" role="img" aria-label="Montagne stylisée avec une voie rose qui s'anime du pied jusqu'au sommet">
           <div class="expedition-orbit orbit-one"></div><div class="expedition-orbit orbit-two"></div>
@@ -92,7 +92,7 @@ function coverPage() {
       <section class="expedition-destinations" aria-label="Les cinq sommets de l'expédition">
         <div class="expedition-destinations-heading"><span>NOTRE ITINÉRAIRE</span><span>05 SOMMETS · 05 CONTINENTS</span></div>
         <ol class="expedition-peaks">
-          <li class="is-current"><a class="expedition-peak-link" href="${sitePage('mont-blanc.html')}"><img class="expedition-peak-art" src="${siteAsset('mont-blanc-paysage.webp')}" alt="Paysage du Mont-Blanc" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">VOIR LE PARCOURS ↗</span></a></li>
+          <li class="is-current"><a class="expedition-peak-link" href="${sitePage('index.html?suivi=1')}"><img class="expedition-peak-art" src="${siteAsset('mont-blanc-paysage.webp')}" alt="Paysage du Mont-Blanc" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">VOIR LE PARCOURS ↗</span></a></li>
           <li><img class="expedition-peak-art" src="${siteAsset('kilimandjaro.webp')}" alt="Paysage du Kilimandjaro" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">02 · AFRIQUE</span><strong>Kilimandjaro</strong><small>5 895 m</small></li>
           <li><img class="expedition-peak-art" src="${siteAsset('puncak-jaya.webp')}" alt="Paysage du Puncak Jaya" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">03 · OCÉANIE</span><strong>Puncak Jaya</strong><small>4 884 m</small></li>
           <li><img class="expedition-peak-art" src="${siteAsset('aconcagua.webp')}" alt="Paysage du Aconcagua" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">04 · AMÉRIQUES</span><strong>Aconcagua</strong><small>6 961 m</small></li>
@@ -842,7 +842,7 @@ function teacherPage() {
   entrySession.addEventListener('change', refresh);
 }
 
-const page = location.pathname.replace(/\/$/, '');
+const page = new URLSearchParams(location.search).has('suivi') ? '/suivi' : location.pathname.replace(/\/$/, '');
 document.querySelector('#back').hidden = !page;
 if (page === '/compteur') counterPage();
 else if (page === '/prof') teacherPage();
