@@ -156,7 +156,7 @@ function publicPage(demo = false) {
       </section>
       <section class="journey-card bonus-section" aria-labelledby="bonus-heading">
         <div class="journey-heading"><h2 id="bonus-heading">Bonus d’ascension</h2><span id="bonus-count">10 défis</span></div>
-        <div id="bonus-feature" class="bonus-feature">
+        <p class="hint">Les bonus sont les défis pédagogiques conçus pour chaque palier de l’ascension. Ils se débloquent grâce aux mètres réellement enregistrés.</p>\n        <div id="bonus-feature" class="bonus-feature">
           <p class="overline">Premier bonus</p><h3>500 m</h3><p class="bonus-feature-status" id="bonus-status"></p>
         </div>
         <details class="bonus-list"><summary>Tous les paliers</summary><div id="bonus-grid" class="bonus-grid"></div></details>
@@ -386,7 +386,10 @@ function publicPage(demo = false) {
       hasProgress = true;
       notice(main.querySelector('#public-notice'), '');
     } catch (error) {
-      if (!hasProgress) main.querySelector('#meta').textContent = 'Progression momentanément indisponible';
+      if (!hasProgress) {
+        update({ meters: 0, routes: 0, sessions: 0 });
+        main.querySelector('#meta').textContent = 'Départ Vauban · 0 m — aperçu uniquement, compteur partagé non connecté';
+      }
       notice(main.querySelector('#public-notice'), hasProgress ? 'Actualisation momentanément indisponible.' : error.message, true);
     }
   }
