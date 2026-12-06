@@ -1,0 +1,49 @@
+name: Aperçu de la page de garde (GitHub Pages)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer un aperçu statique sans API ni base de données
+        run: |
+          mkdir -p _site
+          cp -R public/. _site/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('_site/index.html')
+          s=p.read_text()
+          for asset in ('style.css','app.js'):
+              s=s.replace('href="/'+asset, 'href="./'+asset)
+              s=s.replace('src="/'+asset, 'src="./'+asset)
+          p.write_text(s)
+          a=Path('_site/app.js')
+          s=a.read_text()
+          s=s.replace('src="/logo-', 'src="./logo-')
+          s=s.replace('href="/suivi"', 'href="#itineraire"')
+          s=s.replace('href="/prof"', 'href="#itineraire"')
+          s=s.replace('<section class="expedition-destinations"', '<section id="itineraire" class="expedition-destinations"')
+          a.write_text(s)
+          c=Path('_site/style.css')
+          s=c.read_text().replace("url('/patchwork-", "url('./patchwork-")
+          c.write_text(s)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
