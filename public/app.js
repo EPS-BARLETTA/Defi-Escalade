@@ -843,7 +843,11 @@ function teacherPage() {
 }
 
 const page = new URLSearchParams(location.search).has('suivi') ? '/suivi' : location.pathname.replace(/\/$/, '');
-document.querySelector('#back').hidden = !page;
+document.querySelector('#back').hidden = page !== '/suivi';
+if (page === '/suivi') {
+  document.querySelector('.mast').hidden = false;
+  document.querySelector('.footer').hidden = false;
+}
 if (page === '/compteur') counterPage();
 else if (page === '/prof') teacherPage();
 else if (page === '/demo') publicPage(true);
