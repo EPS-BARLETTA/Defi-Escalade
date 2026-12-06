@@ -182,7 +182,7 @@ function publicPage(demo = false) {
     const choices = node('div', '', 'game-tiles');
     function photo(key, alt) {
       const img = document.createElement('img');
-      img.src = key === 'baudriers-ranges' ? '/materiel/baudriers-ranges.svg' : '/materiel/' + key + '.webp';
+      img.src = key === 'baudriers-ranges' ? siteAsset('materiel/baudriers-ranges.svg') : siteAsset('materiel/' + key + '.webp');
       img.alt = alt;
       img.className = 'equipment-photo';
       return img;
@@ -845,9 +845,10 @@ function teacherPage() {
   entrySession.addEventListener('change', refresh);
 }
 
-const page = new URLSearchParams(location.search).has('suivi') ? '/suivi' : location.pathname.replace(/\/$/, '');
-document.querySelector('#back').hidden = page !== '/suivi';
-if (page === '/suivi') {
+const params = new URLSearchParams(location.search);
+const page = params.has('demo') ? '/demo' : params.has('suivi') ? '/suivi' : location.pathname.replace(/\/$/, '');
+document.querySelector('#back').hidden = page !== '/suivi' && page !== '/demo';
+if (page === '/suivi' || page === '/demo') {
   document.querySelector('.mast').hidden = false;
   document.querySelector('.footer').hidden = false;
 }
