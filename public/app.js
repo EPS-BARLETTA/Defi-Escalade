@@ -51,14 +51,54 @@ function node(tag, text, className) {
 }
 
 function coverPage() {
-  document.body.classList.add('cover-page');
+  document.body.classList.add('cover-page', 'expedition-cover');
   document.querySelector('.mast').hidden = true;
   document.querySelector('.footer').hidden = true;
   main.innerHTML = `
-    <a class="cover-link" href="/suivi">
-      <img src="/logo-defi-mont-blanc.png" alt="Défi Mont Blanc · AS Escalade Lycée Vauban">
-      <span>Entrer dans le défi</span>
-    </a>`;
+    <div class="expedition-sky" aria-hidden="true"><div class="expedition-glow"></div><div class="expedition-stars"></div></div>
+    <div class="expedition-shell">
+      <header class="expedition-header">
+        <div class="expedition-identity"><img src="/logo-as-vauban.png" alt="" width="58" height="58"><span>AS ESCALADE <small>LYCÉE VAUBAN · LUXEMBOURG</small></span></div>
+        <span class="expedition-edition">UNE EXPÉDITION COLLECTIVE</span>
+      </header>
+      <section class="expedition-stage" aria-labelledby="expedition-title">
+        <div class="expedition-copy">
+          <p class="expedition-kicker"><span class="expedition-signal"></span> LE GRAND DÉFI</p>
+          <h1 id="expedition-title">DÉFI <span>ESCALADE</span><em>LES 5 CONTINENTS</em></h1>
+          <p class="expedition-lead">Cinq sommets. Une seule cordée. Chaque voie gravie nous rapproche du prochain sommet.</p>
+          <div class="expedition-actions"><a class="expedition-primary" href="/suivi">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 05 · MONT-BLANC</span></div>
+        </div>
+        <div class="expedition-mountain" role="img" aria-label="Montagne stylisée avec une voie rose qui s'anime du pied jusqu'au sommet">
+          <div class="expedition-orbit orbit-one"></div><div class="expedition-orbit orbit-two"></div>
+          <svg class="expedition-art" viewBox="0 0 640 590" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="mountain-fill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7e9cae"/><stop offset=".42" stop-color="#31566d"/><stop offset="1" stop-color="#102c42"/></linearGradient><linearGradient id="mountain-side" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d9e8ef"/><stop offset="1" stop-color="#6c8a9b"/></linearGradient><filter id="route-glow"><feGaussianBlur stdDeviation="7"/></filter></defs>
+            <circle cx="320" cy="275" r="220" fill="none" stroke="#ffffff" stroke-opacity=".09"/>
+            <circle cx="320" cy="275" r="174" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+            <path d="M56 505 143 376 193 420 317 98 390 244 435 188 591 505Z" fill="url(#mountain-fill)"/>
+            <path d="M193 420 317 98 390 244 349 215 322 282 287 225Z" fill="url(#mountain-side)" opacity=".92"/>
+            <path d="M317 98 271 219 301 203 321 237 343 197 360 207Z" fill="#f3f8fa"/>
+            <path d="M317 98 390 244 349 215 343 197Z" fill="#b9d1de"/>
+            <path d="M143 376 56 505 193 420 242 505H591L435 188 390 244 360 355 317 295 274 397Z" fill="#12364d" opacity=".54"/>
+            <path class="expedition-route-halo" d="M262 504 C220 465 310 458 296 415 S235 379 284 340 S368 315 328 277 S276 244 318 208 S298 172 317 113" fill="none" stroke="#ff4c9c" stroke-width="16" stroke-linecap="round" filter="url(#route-glow)"/>
+            <path class="expedition-route-line" d="M262 504 C220 465 310 458 296 415 S235 379 284 340 S368 315 328 277 S276 244 318 208 S298 172 317 113" fill="none" stroke="#ff4c9c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+            <circle class="expedition-summit-flare" cx="317" cy="111" r="12" fill="#ff77b7"/>
+            <path d="M58 505H586" stroke="#b7cbd4" stroke-opacity=".3"/>
+          </svg>
+          <div class="expedition-mountain-label"><span>PREMIÈRE DESTINATION</span><strong>MONT-BLANC</strong><small>EUROPE · 4 807 M</small></div>
+        </div>
+      </section>
+      <section class="expedition-destinations" aria-label="Les cinq sommets de l'expédition">
+        <div class="expedition-destinations-heading"><span>NOTRE ITINÉRAIRE</span><span>05 SOMMETS · 05 CONTINENTS</span></div>
+        <ol class="expedition-peaks">
+          <li class="is-current"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">PREMIER DÉFI</span></li>
+          <li><span class="expedition-peak-index">02 · AFRIQUE</span><strong>Kilimandjaro</strong><small>5 895 m</small></li>
+          <li><span class="expedition-peak-index">03 · OCÉANIE</span><strong>Puncak Jaya</strong><small>4 884 m</small></li>
+          <li><span class="expedition-peak-index">04 · AMÉRIQUES</span><strong>Aconcagua</strong><small>6 961 m</small></li>
+          <li><span class="expedition-peak-index">05 · ASIE</span><strong>Everest</strong><small>8 848,86 m</small></li>
+        </ol>
+      </section>
+      <footer class="expedition-footer"><img src="/logo-defi-mont-blanc.png" alt="Logo original Défi Mont Blanc" width="220"><span>ENSEMBLE, PLUS HAUT.</span><a href="/prof">Espace professeur</a></footer>
+    </div>`;
 }
 
 function publicPage(demo = false) {
