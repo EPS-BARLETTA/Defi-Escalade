@@ -368,3 +368,8 @@ body.expedition-cover{background:#071b2b;color:#f5f8fb;overflow-x:hidden}
 
 /* Respecter les éléments masqués sur la page de garde */
 .expedition-cover .mast[hidden],.expedition-cover .footer[hidden]{display:none!important}
+
+/* Illustrations distinctes des quatre destinations suivantes */
+.expedition-peaks li{overflow:hidden;position:relative}
+.expedition-peak-art{display:block;width:100%;height:90px;object-fit:cover;margin:0 0 12px;border-radius:8px;opacity:.92}
+.expedition-peaks li.is-current{display:flex;flex-direction:column;justify-content:center}
