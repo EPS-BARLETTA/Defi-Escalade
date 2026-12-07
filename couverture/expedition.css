@@ -1,0 +1,301 @@
+.expedition-cover{background:#071b2b;color:#f5f8fb;overflow-x:hidden}
+.expedition-cover #main{display:block;min-height:100svh;padding:0;position:relative;isolation:isolate}
+.expedition-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 68% 32%,#31536a 0%,#122d43 35%,#071b2b 73%)}
+.expedition-glow{position:absolute;left:45%;top:4%;width:70vw;height:65vw;max-width:950px;max-height:850px;border-radius:50%;background:radial-gradient(circle,#3c71836b,transparent 65%);filter:blur(40px);animation:expedition-breathe 8s ease-in-out infinite alternate}
+.expedition-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#a7cadb 1px,transparent 1.5px);background-size:121px 113px,177px 159px;background-position:20px 34px,73px 18px}
+.expedition-shell{width:min(100%,1440px);margin:0 auto;padding:24px clamp(22px,5vw,76px) 28px}
+.expedition-header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.expedition-identity{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:850;letter-spacing:.11em}
+.expedition-identity img{width:53px;height:53px;object-fit:contain}
+.expedition-identity small{display:block;color:#a8c0ce;font-size:.65rem;letter-spacing:.13em;margin-top:5px}
+.expedition-edition{font-size:.7rem;letter-spacing:.22em;color:#a8c0ce;font-weight:700}
+.expedition-stage{min-height:clamp(520px,66svh,740px);display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:2%;position:relative}
+.expedition-copy{z-index:2;padding:35px 0}
+.expedition-copy h1{font-size:clamp(2.5rem,5.25vw,5.4rem);letter-spacing:-.07em;line-height:1.04;font-weight:900}
+.expedition-copy h1>span{display:block;color:#ff75b5}
+.expedition-actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:35px}
+.expedition-primary{display:inline-flex;align-items:center;justify-content:center;gap:25px;padding:17px 23px;border-radius:8px;background:#ff4c9c;color:#081d2b;text-decoration:none;font-weight:850;box-shadow:0 12px 35px #ff4c9c2b;transition:transform .2s,background .2s}
+.expedition-primary:hover{transform:translateY(-3px);background:#ff80b8}
+.expedition-stage-label{font-size:.74rem;letter-spacing:.13em;color:#b4cad5;font-weight:800}
+.expedition-mountain{position:relative;min-width:0;display:grid;place-items:center;align-self:stretch}
+.expedition-art{display:block;width:min(100%,680px);height:auto;filter:drop-shadow(0 28px 32px #0005);animation:expedition-arrive 1.4s both}
+.expedition-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid #d5e5ee18;border-radius:50%;transform:rotate(-25deg) scaleX(1.25);pointer-events:none}
+.orbit-two{width:85%;border-style:dashed;opacity:.6;animation:expedition-turn 50s linear infinite}
+.expedition-route-line,.expedition-route-halo{stroke-dasharray:100;stroke-dashoffset:100;animation:expedition-climb 5.2s ease-in-out 1s infinite}
+.expedition-route-halo{opacity:.55}
+.expedition-summit-flare{transform-origin:317px 111px;animation:expedition-flare 5.2s ease-in-out 1s infinite}
+.expedition-summit-name{opacity:0;animation:expedition-summit-name 5.2s ease-out 1s infinite}
+.expedition-summit-club{fill:#fff;font-size:38px;font-weight:850;letter-spacing:3px}
+.expedition-summit-school{fill:#ff9bcc;font-size:25px;font-weight:750;letter-spacing:1px}
+@keyframes expedition-summit-name{0%,65%,100%{opacity:0}70%,85%{opacity:1}95%{opacity:0}}
+.expedition-mountain-label{position:absolute;right:2%;bottom:9%;display:grid;gap:5px;text-align:right;text-shadow:0 2px 14px #061521}
+.expedition-mountain-label span{font-size:.68rem;letter-spacing:.18em;color:#f3a5cd;font-weight:800}
+.expedition-mountain-label strong{font-size:clamp(1.25rem,2.4vw,2.5rem);letter-spacing:.035em}
+.expedition-mountain-label small{color:#c3d6e0;letter-spacing:.13em;font-weight:700}
+.expedition-destinations{border-top:1px solid #ffffff2a;border-bottom:1px solid #ffffff2a;padding:25px 0 24px}
+.expedition-destinations-heading{display:flex;justify-content:space-between;gap:12px;color:#a8c2d0;font-size:.7rem;letter-spacing:.2em;font-weight:800;margin-bottom:18px}
+.expedition-peaks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.expedition-peaks li{position:relative;display:grid;align-content:start;gap:8px;min-height:115px;padding:18px 13px;border:1px solid #ffffff1d;border-radius:10px;background:#ffffff08}
+.expedition-peaks li.is-current{border-color:#ff4c9c9e;background:linear-gradient(145deg,#ff4c9c24,#ffffff08)}
+.expedition-peak-index{color:#a6c1d0;font-size:.64rem;letter-spacing:.12em;font-weight:800}
+.expedition-peaks strong{font-size:clamp(.85rem,1.4vw,1.15rem);font-weight:850}
+.expedition-peaks small{font-size:.85rem;color:#c3d5df}
+.expedition-current-tag{position:absolute;right:10px;top:10px;font-size:.52rem;color:#ff91c4;font-weight:850;letter-spacing:.06em}
+.expedition-footer{display:grid;gap:16px;padding-top:23px}
+.expedition-footer-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:10px}
+.expedition-footer > a{justify-self:end}
+.expedition-footer .challenge-logo{width:min(170px,100%);padding:6px;border-radius:5px;background:#f4f7f8}
+.expedition-footer a{color:#c5d6e0;font-size:.8rem}
+@keyframes expedition-climb{0%,8%{stroke-dashoffset:100}65%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes expedition-flare{0%,58%,100%{opacity:0;transform:scale(.3)}73%,87%{opacity:1;transform:scale(1.5)}}
+@keyframes expedition-breathe{to{opacity:.5;transform:scale(1.13)}}
+@keyframes expedition-arrive{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes expedition-turn{to{transform:rotate(335deg) scaleX(1.25)}}
+@media(max-width:850px){.expedition-stage{grid-template-columns:1fr;gap:0;min-height:0}.expedition-copy{padding:60px 0 0}.expedition-copy h1{font-size:clamp(2.5rem,8vw,4.7rem)}.expedition-mountain{max-width:620px;width:100%;margin:auto}.expedition-art{width:100%}.expedition-mountain-label{bottom:6%;right:5%}}
+@media(max-width:540px){.expedition-shell{padding:18px 18px 25px}.expedition-edition{display:none}.expedition-identity img{width:43px;height:43px}.expedition-identity{font-size:.8rem}.expedition-copy{padding-top:48px}.expedition-copy h1{font-size:clamp(2.15rem,9vw,3rem)}.expedition-actions{margin-top:25px}.expedition-peaks{grid-template-columns:repeat(2,minmax(0,1fr))}.expedition-peaks li{min-height:102px}.expedition-destinations-heading{font-size:.6rem;letter-spacing:.09em}.expedition-mountain-label{bottom:2%}}
+@media(prefers-reduced-motion:reduce){.expedition-cover *{animation:none!important;transition:none!important}.expedition-route-line,.expedition-route-halo{stroke-dashoffset:0}.expedition-summit-flare{opacity:1;transform:none}.expedition-summit-name{opacity:1}}
+
+/* Respecter les éléments masqués sur la page de garde */
+.expedition-cover .mast[hidden],.expedition-cover .footer[hidden]{display:none!important}
+
+/* Cartes des étapes */
+.expedition-peaks li{overflow:hidden;position:relative}
+.expedition-peak-art{display:block;width:100%;height:90px;object-fit:cover;margin:0 0 12px;border-radius:8px;opacity:.92}
+.expedition-peaks li.is-current{display:flex;flex-direction:column;justify-content:center}
+
+/* Cartes destinations : lisibilite et navigation */
+.expedition-peaks li.is-current{display:block;padding:0}
+.expedition-peak-link{display:flex;flex-direction:column;gap:12px;min-height:100%;padding:18px 13px;color:inherit;text-decoration:none}
+.expedition-peak-link:hover,.expedition-peak-link:focus-visible{background:#ffffff12}
+.expedition-peak-link .expedition-current-tag{position:static;order:4;display:block;margin-top:auto;font-size:.65rem;letter-spacing:.04em}
+.expedition-peak-link .expedition-peak-index,.expedition-peak-link strong,.expedition-peak-link small{display:block;overflow-wrap:anywhere}
+.expedition-peak-art{height:110px;margin:0 0 8px}
+
+/* Images des sommets */
+.expedition-peak-art{display:block;width:100%;height:118px;object-fit:cover;object-position:center;border-radius:10px;margin:0 0 12px}
+.expedition-peaks li.is-current .expedition-peak-art{margin-bottom:4px}
+.expedition-peak-link{height:100%}
+
+.expedition-overview { padding-top:clamp(28px,5vw,66px); padding-bottom:60px; }
+.expedition-page-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+.expedition-page-heading h1 { margin:0; font-size:clamp(2rem,4vw,3.8rem); line-height:1.04; }
+.expedition-summary { margin:12px 0 24px; color:var(--muted); font-weight:650; }
+.expedition-peaks :is(li.stage-active, li.stage-completed) { display:block; padding:0; }
+.expedition-peaks li.stage-active { border-color:#ff4c9c; }
+.expedition-peaks li.stage-completed { border-color:#99d682; }
+.expedition-peaks .stage-status { font-size:.75rem; font-weight:800; }
+.expedition-cover :is(.stage-active,.stage-completed) .stage-status { color:#e4ffbd; }
+.expedition-cover .stage-locked .stage-status { color:#bad1dd; }
+.expedition-overview-peaks li { background:#fff; border-color:var(--line); }
+.expedition-overview-peaks .expedition-peak-index, .expedition-overview-peaks small { color:var(--muted); }
+.expedition-overview-peaks .stage-active { background:#fff5fa; }
+.expedition-overview-peaks .stage-completed { background:#f3f9e9; }
+.expedition-overview-peaks .stage-locked { background:#eef4f7; }
+.expedition-overview-peaks .stage-locked img { opacity:.64; }
+.expedition-overview-peaks .expedition-peak-link { gap:8px; }
+.expedition-overview-peaks progress { width:100%; accent-color:#498a32; }
+.expedition-back { display:inline-block; margin-bottom:22px; color:#d5e7ee; text-underline-offset:3px; }
+.expedition-peak-copy h1 { font-size:clamp(2.35rem,6.1vw,5.25rem); }
+.expedition-peak-copy .meta { display:block; }
+.expedition-next { margin-top:16px; }
+.expedition-ascent { margin:0; }
+.expedition-ascent-art { position:relative; border-radius:14px; overflow:hidden; background:#102233; }
+.expedition-ascent-art img { display:block; width:100%; aspect-ratio:3 / 2; object-fit:cover; }
+.expedition-ascent-art svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.expedition-ascent-line { fill:none; stroke:#fa4269; stroke-width:4; stroke-linejoin:round; stroke-linecap:butt; vector-effect:non-scaling-stroke; }
+.expedition-ascent-outline { display:none; }
+.expedition-ascent[data-peak="puncak-jaya"] .expedition-ascent-outline { display:inline; stroke:#102538; stroke-width:6.5; opacity:.55; }
+.expedition-ascent-climbed { stroke:#c8f68a; }
+.expedition-ascent figcaption { margin-top:9px; color:#acd0df; font-size:.86rem; }
+.expedition-transition { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+.expedition-transition:empty { display:none; }
+
+.demo-summits { background:#edf5f8; border-bottom:1px solid var(--line); }
+.demo-summits-inner { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-block:12px; }
+.demo-summits-inner strong { margin-right:6px; font-size:.88rem; }
+.demo-summits-inner a {
+  display:inline-flex; align-items:center; min-height:40px; padding:6px 12px;
+  border:1px solid var(--line); border-radius:8px; background:white;
+  color:var(--dark); font-size:.86rem; font-weight:700; text-decoration:none;
+}
+.demo-summits-inner a:hover, .demo-summits-inner a:focus-visible { background:#dbeff6; }
+.demo-summits-inner a[aria-current="page"] { color:white; background:var(--dark); border-color:var(--dark); }
+.expedition-overview-peaks li.stage-preview { display:block; padding:0; }
+.expedition-overview-peaks .stage-preview a:hover, .expedition-overview-peaks .stage-preview a:focus-visible { background:#edf5f8; }
+
+.expedition-peak-copy { container-type:inline-size; }
+.expedition-peak-copy h1 { font-size:clamp(2.3rem,17cqw,5.75rem); }
+.expedition-mask-line { fill:none; stroke:#fff; stroke-width:15; stroke-linejoin:round; stroke-linecap:round; }
+.expedition-gap { stroke-dasharray:6 9; stroke-linecap:butt; }
+.expedition-north { position:absolute; top:.65rem; right:.75rem; background:#0c2434; color:#fff; padding:.25rem .4rem; border-radius:.3rem; font-size:.75rem; font-weight:700; }
+.expedition-landmark { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; width:34px; height:34px; padding:0; border:0; background:transparent; color:#ecf6f7; border-radius:50%; cursor:pointer; }
+.expedition-landmark[aria-disabled=true] { cursor:default; }
+.expedition-poster-landmark { width:20px; height:20px; }
+.expedition-poster-landmark .expedition-landmark-name { pointer-events:auto; }
+.expedition-bonus .bonus-poster-link { display:block; margin:9px auto 0; }
+
+.expedition-landmark-dot { display:grid; place-items:center; width:20px; height:20px; border:1.5px solid #fff; border-radius:50%; font-size:15px; line-height:1; font-weight:800; background:#162e3e; }
+.expedition-landmark[aria-disabled=false] .expedition-landmark-dot { background:#c8f68a; color:#14283a; border-color:#14283a; }
+.expedition-landmark-name { position:absolute; white-space:nowrap; padding:.2rem .35rem; background:#0c2434; color:#fff; border-radius:.25rem; font-size:clamp(.65rem,1.3vw,.82rem); font-weight:700; pointer-events:none; }
+.expedition-landmark-name[data-align="-1"] { right:calc(50% + 13px); }
+.expedition-landmark-name[data-align="1"] { left:calc(50% + 13px); }
+.expedition-landmark-name[data-align="0"] { left:50%; transform:translateX(-50%); bottom:calc(50% + 12px); }
+.expedition-landmark-name[data-above="true"] { bottom:calc(50% + 6px); }
+.expedition-landmark-name[data-align="0"][data-above="true"] { bottom:calc(50% + 12px); }
+.expedition-ascent figcaption { display:grid; gap:.3rem; }
+.expedition-ascent figcaption strong { font-size:1rem; color:#f0f8ff; }
+.expedition-ascent figcaption a { color:inherit; }
+.expedition-ascent figcaption small { line-height:1.35; }
+.expedition-bonus { max-width:min(36rem,calc(100% - 2rem)); }
+.expedition-bonus h2 { margin-top:0; }
+.expedition-bonus form { margin-top:1.5rem; }
+@media (max-width:480px) {
+  .expedition-landmark-name { white-space:normal; width:max-content; max-width:76px; line-height:1.15; }
+}
+
+.expedition-ascent-art[hidden] { display:none; }
+.expedition-map-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.45rem 1rem; }
+.expedition-map-views { display:inline-flex; gap:.2rem; background:#172f40; border-radius:.55rem; padding:.2rem; }
+.expedition-map-views button { border:0; border-radius:.38rem; min-height:36px; padding:.35rem .7rem; font-size:.8rem; font-weight:700; color:#d5e7ee; background:transparent; cursor:pointer; }
+.expedition-map-views button[aria-pressed=true] { color:#14283a; background:#e2f0f3; }
+.expedition-map-credits { color:#99b1bc; }
+.expedition-map-credits summary { cursor:pointer; }
+.expedition-map-credits small { display:block; padding-top:.35rem; }
+.expedition-osm-credit { font-size:.7rem; width:max-content; }
+.expedition-route-label { position:absolute; transform:translate(-50%,.65rem); max-width:9rem; width:max-content; border-radius:.3rem; padding:.2rem .4rem; color:#fff; background:#132b3b; box-shadow:0 1px 5px #07172550; font-size:clamp(.65rem,1.3vw,.86rem); text-align:center; font-weight:700; pointer-events:none; }
+.expedition-route-label[data-end="summit"] { transform:translate(calc(-100% - .45rem),calc(-100% - .7rem)); }
+
+.expedition-ascent[data-peak="puncak-jaya"] .expedition-route-label { max-width:min(10rem,34%); }
+.expedition-ascent[data-peak="puncak-jaya"] .expedition-route-label[data-end="summit"] { letter-spacing:.025em; }
+.expedition-ascent[data-peak="puncak-jaya"] .expedition-landmark-name { background:#112535df; font-weight:600; }
+.expedition-ascent[data-peak="puncak-jaya"] .expedition-route-label[data-end="summit"] { background:#172a38; border:1px solid #dfece94d; }
+
+.expedition-ascent-art .map-start-label {
+  bottom:auto;
+  transform:translate(-50%,calc(-100% - .55rem));
+}
+
+.expedition-ascent[data-peak="everest"] [data-map-view="panorama"] .map-start-label {
+  transform:translate(-50%,calc(-100% - .55rem));
+  max-width:min(28%, 9rem);
+  text-align:center;
+}
+.expedition-landmark[data-history] .expedition-landmark-name {
+  top:calc(50% + 12px);
+  bottom:auto;
+}
+
+.expedition-peak-art { height:clamp(110px,21vw,250px); }
+.expedition-finish { margin-top:1rem; color:#c8f68a; font-weight:750; }
+
+.everest-badge {
+  display:flex;
+  align-items:center;
+  gap:clamp(.4rem,1.3vw,.8rem);
+  width:max-content;
+  max-width:100%;
+  padding:.6rem .8rem;
+  border-radius:.72rem;
+  background:#f4f7f8;
+  color:#0c2233;
+}
+.everest-badge-mark {
+  --everest-route: polygon(36% 100%, 56% 83%, 48% 73%, 63% 59%, 59% 47%, 68% 32%, 67% 23%, 68% 7%, 70% 2%, 71% 7%, 71% 23%, 73% 33%, 63% 48%, 68% 60%, 55% 73%, 63% 84%, 45% 100%);
+  position:relative;
+  flex:none;
+  width:clamp(2.6rem,6.5vw,4.2rem);
+  height:clamp(1.9rem,4.35vw,2.85rem);
+}
+.everest-badge-mark::before,
+.everest-badge-mark > span,
+.everest-badge-climb::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.everest-badge-mark::before {
+  background:linear-gradient(112deg,#18364a 0 52%,#0c2233 52% 100%);
+  clip-path:polygon(0 100%, 16% 73%, 26% 77%, 42% 52%, 54% 37%, 65% 3%, 70% 0, 78% 24%, 87% 45%, 91% 42%, 100% 100%);
+}
+.everest-badge-guide {
+  background:#fff;
+  clip-path:var(--everest-route);
+}
+.everest-badge-climb {
+  clip-path:inset(100% 0 0);
+  animation:everest-badge-ascent 5.2s ease-out 1s infinite;
+}
+.everest-badge-climb::after {
+  clip-path:var(--everest-route);
+}
+.everest-badge-climb::after { background:#df1765; }
+@keyframes everest-badge-ascent {
+  0%,8% { clip-path:inset(100% 0 0); opacity:1; }
+  67%,70% { clip-path:inset(0); opacity:1; }
+  78%,100% { clip-path:inset(0); opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .everest-badge-climb { animation:none; clip-path:inset(0); }
+}
+.everest-badge-name {
+  display:grid;
+  gap:.14rem;
+  text-transform:uppercase;
+  line-height:1;
+}
+.everest-badge-name span { font-size:.7rem; font-weight:850; letter-spacing:.28em; }
+.everest-badge-name strong { font-size:clamp(1rem,2.4vw,1.72rem); font-weight:900; letter-spacing:-.055em; }
+
+.map-title .everest-badge { width:100%; padding:0; gap:clamp(.65rem,3.5cqw,1.3rem); }
+.map-title .everest-badge-mark { width:36%; height:auto; aspect-ratio:1.5; }
+.map-title .everest-badge-name span { font-size:clamp(.78rem,3.5cqw,1.25rem); }
+.map-title .everest-badge-name strong { font-size:clamp(1.55rem,10cqw,3rem); }
+
+.everest-cover-link { gap:clamp(1.35rem,4vw,2.4rem); }
+.everest-cover-link .everest-badge {
+  gap:clamp(.65rem,3vw,2rem);
+  padding:0;
+  background:transparent;
+}
+.everest-cover-link .everest-badge-mark {
+  width:clamp(4.5rem,23vw,13rem);
+  height:clamp(3.2rem,16vw,9rem);
+}
+.everest-cover-link .everest-badge-name span { font-size:clamp(.8rem,2.8vw,1.8rem); }
+.everest-cover-link .everest-badge-name strong { font-size:clamp(1.7rem,7.6vw,4.9rem); }
+.everest-cover-signature {
+  color:#ab1251;
+  font-size:clamp(.9rem,2.5vw,1.5rem);
+  font-weight:850;
+  letter-spacing:.12em;
+  text-align:center;
+  text-transform:uppercase;
+  opacity:0;
+  animation:expedition-summit-name 5.2s ease-out 1s infinite;
+}
+.everest-cover-signature small { display:block; font-size:.8em; letter-spacing:.05em; }
+@media (prefers-reduced-motion:reduce) {
+  .everest-cover-signature { opacity:1; animation:none; }
+}
+
+.expedition-finish > p { margin:0 0 .65rem; }
+.expedition-finish .summit-gallery-figure img { height:auto; aspect-ratio:4/3; }
+.expedition-finish > button { margin-top:.75rem; }
+.expedition-finish .summit-gallery-figure figcaption { font-weight:400; }
+#everest-summit-dialog {
+  width:min(94vw, 900px);
+  max-height:94dvh;
+  padding:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#everest-summit-dialog h2 { margin:0; font-size:clamp(1rem, 3.5vw, 1.35rem); }
+.everest-summit-photos { padding:clamp(12px, 3vw, 22px); }
+#everest-summit-dialog .summit-gallery-credit a { color:inherit; margin:0; }
+.everest-summit-format { margin:0 clamp(12px, 3vw, 22px) 12px; color:var(--muted); font-size:.8rem; }
+
+.expedition-arrival .expedition-landmark-name { pointer-events:auto; }
+.expedition-arrival .expedition-landmark-dot { width:23px; height:23px; }
+
+.pages-everest-link { position:absolute; inset:0; border-radius:inherit; }
+.pages-everest-link:focus-visible { outline-offset:-4px; }
