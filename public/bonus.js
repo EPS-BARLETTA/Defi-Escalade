@@ -1,199 +1,231 @@
-// Each choice opens its own discovery immediately. No answers are recorded.
 export const bonus = [
   {
     at: 500,
-    kind: "Ta voie",
-    title: "Mission : que raconte le panneau de ta voie ?",
-    hint: "Choisis la case correspondant à ton panneau. À Vauban, tu peux lire 4 ou 4+. En falaise, les voies les plus difficiles atteignent 9c.",
-    choices: {
-      "3a ou 3a+": "Quel appui t’a permis de monter sans trop tirer sur les bras ?",
-      "3b ou 3b+": "Choisis un passage où tu as dû chercher où poser le pied.",
-      "3c ou 3c+": "Quel mouvement t’a demandé le plus de précision ?",
-      "4 ou 4+ (panneau de Vauban)": "Lis exactement ce qui est marqué sur ton panneau. Compare ensuite cette voie avec une autre du même niveau au lycée.",
-      "4a ou 4a+": "Repère un passage que tu as grimpé de deux façons différentes.",
-      "4b ou 4b+": "À quel moment déplacer un pied t’a aidé à atteindre la prise suivante ?",
-      "4c ou 4c+": "Quel passage aimerais-tu réessayer avec un autre placement ?",
-      "5a ou 5a+": "Deux voies de même cotation peuvent avoir des longueurs et des styles différents.",
-      "5b ou 5b+": "Quel mouvement t’a paru le plus difficile aujourd’hui ?",
-      "5c ou 5c+": "Si tu refaisais cette voie, quel passage préparerais-tu depuis le sol ?",
-      "Du 6a au 6c+": "Une voie peut comporter un passage difficile très court. As-tu repéré le tien ?",
-      "Du 7a au 7c+": "Le 7c+ est le dernier échelon du degré 7. Le 8a est le premier du degré suivant.",
-      "Du 8a au 8c+": "Après 8c+, on passe à 9a. Même dans ces niveaux, les lettres et le « + » distinguent les difficultés.",
-      "Du 9a au 9c": "Dans le Verdon, DNA est une voie cotée 9c. Le Français Sébastien Bouin l’a enchaînée le premier en 2022. Jakob Schubert l’a répétée en 2026 et a confirmé la cotation."
+    published: true,
+    kind: 'Histoire de l’alpinisme',
+    title: 'L’ascension du mont Blanc',
+    intro: 'De la première ascension documentée à une cordée équipée de prothèses.',
+    body: 'Le 8 août 1786, Jacques Balmat et Michel-Gabriel Paccard réalisent la première ascension documentée du mont Blanc. En 1808, Marie Paradis devient la première femme connue à atteindre le sommet. Henriette d’Angeville y parvient à son tour en 1838. Le 14 juillet 2020, Samuel Ferber et Luc Méheux gravissent le mont Blanc avec des prothèses de jambe sur mesure après plus de huit mois de préparation.',
+    image: {
+      src: '/materiel/bonus-500m-histoire.webp',
+      alt: 'Affiche du palier des 500 m avec trois scènes d’ascension illustrées.',
+      poster: true,
     },
-    unknown: "La prochaine fois, repère le petit panneau au pied de la voie avec ton prof. Les chiffres et les lettres indiquent la difficulté.",
-    icon: "🧗",
-    fact: "En voie, la cotation indique la difficulté, et la hauteur se mesure en mètres. Les lettres et le « + » affinent le niveau : 3a, 3a+, 3b, 3b+, 3c, 3c+, puis 4a, et ainsi de suite jusqu’à 9c. En bloc, l’échelle de Fontainebleau est différente : on écrit souvent 6A, 7B ou 8C+, et les blocs les plus durs atteignent au moins 9A.",
     sources: [
-      [
-        "Voie DNA (9c) · Climbing History",
-        "https://climbing-history.org/hardest?discipline=sport&grade=9b"
-      ],
-      [
-        "Les blocs les plus difficiles · Climbing History",
-        "https://climbing-history.org/hardest?discipline=boulder&grade=8C%2B"
-      ]
-    ]
+      { url: 'https://www.mountainmuseums.org/fr/items/recit-de-la-premiere-ascension-au-mont-blanc-autographe-de-j-balmat/', label: 'Musée alpin · Récit de la première ascension' },
+      { url: 'https://www.mountainmuseums.org/fr/portraits-alpins/henriette-dangeville/', label: 'Musée alpin · Les pionnières' },
+      { url: 'https://www.chamonix.net/francais/actualite/amputes-dun-tibia-ils-ont-gravi-le-mont-blanc', label: 'Chamonix.net · Le récit de Samuel et Luc' },
+    ],
   },
   {
     at: 1000,
-    wallGear: true,
-    kind: "Ta cordée",
-    title: "Détective de la corde : elle passait où au départ ?",
-    hint: "Repense au moment où tu as quitté le sol.",
-    choices: {
-      "Déjà tout en haut": "Tu grimpais en moulinette ! Le nom fait penser à une poulie. La corde passe par le relais en haut de la voie et te relie à la personne qui t’assure.",
-      "Je la montais avec moi": "Tu décris la grimpe en tête. En moulinette, la corde passe déjà en haut avant le départ. Dans les deux cas, tu fais équipe avec la personne qui t’assure.",
-      "Je faisais du bloc": "En bloc, tu enchaînes quelques mouvements au-dessus de tapis. Change de décor : en moulinette, un relais en haut du mur permet à la corde de relier les deux partenaires."
+    published: true,
+    kind: 'Culture escalade',
+    title: 'Le matériel d’escalade',
+    intro: 'Trois objets, d’hier à aujourd’hui.',
+    body: 'Au XXᵉ siècle, le nylon remplace peu à peu le chanvre. La corde dynamique peut s’allonger pour amortir une chute. Dans les années 1930, Pierre Allain développe des mousquetons en alliage d’aluminium, plus légers à transporter que ceux en acier. Il utilise aussi du caoutchouc lisse pour mieux adhérer au rocher, alors que certains chaussons anciens avaient des semelles en corde.',
+    image: {
+      src: '/materiel/bonus-1000m-materiel.webp',
+      alt: 'Affiche du palier des 1 000 m comparant les cordes, mousquetons et chaussons d’hier et d’aujourd’hui.',
+      poster: true,
     },
-    unknown: "Demande à ton binôme de dessiner le trajet de la corde dans les airs. Si elle passait déjà par le haut au départ, c’était une moulinette.",
-    icon: "🪢",
-    fact: "En moulinette, la corde passe déjà par le relais en haut du mur quand tu commences à grimper."
+    sources: [
+      { url: 'https://www.sac-cas.ch/fr/les-alpes/linvention-de-la-corde-moderne-du-chanvre-a-la-fibre-synthetique-18730/', label: 'Club alpin suisse · Du chanvre à la fibre synthétique' },
+      { url: 'https://www.mountainmuseums.org/en/items/mousqueton-14/', label: 'Musée alpin · Un mousqueton de Pierre Allain' },
+      { url: 'https://www.sac-cas.ch/fr/les-alpes/chaussons-de-contrebandier-27079/', label: 'Club alpin suisse · Les semelles en corde' },
+    ],
   },
   {
     at: 1500,
-    kind: "Au pied du mur",
-    title: "Reconnais-tu l’appareil de ta séance ?",
-    hint: "Touche la photo qui ressemble au matériel de ta séance.",
-    choices: {
-      "JUL²": "Le marquage JUL² et le câble vert permettent de repérer cet appareil Edelrid sur la photo.",
-      "Appareil noir Black Diamond": "Observe sa grande ouverture et le petit logo blanc. Il ressemble à un ATC-Pilot.",
-      "Appareil gris à poignée noire": "Reconnais-tu sa poignée noire et ses deux petites ouvertures obliques ? Compare sa silhouette avec le matériel de ta séance.",
-      "Tube orange": "Regarde la forme du tube orange. Tu peux retrouver les appareils de cette famille sur le râtelier."
+    published: true,
+    kind: 'Culture escalade',
+    title: 'Les systèmes d’assurage',
+    intro: 'Reconnaître trois familles d’appareils.',
+    body: 'Les tubes comme le Reverso de Petzl freinent la corde par frottement. Sur le Smart de Mammut, le Click Up et l’ATC Pilot, la forme de l’appareil et le mousqueton contribuent au freinage. Sur le GRIGRI de Petzl et le BIRDIE de Beal, une came mobile pince la corde et aide à la bloquer. Quel que soit le système d’assurage, garde toujours une main sur le brin de vie et ne le lâche jamais. Le descendeur en huit se reconnaît à ses deux anneaux. Il freine la corde par frottement lors du rappel.',
+    image: {
+      src: '/materiel/bonus-1500m-assurage.webp?v=47',
+      alt: 'Affiche du palier des 1 500 m. Trois familles d’appareils illustrées par le Reverso orange, le Smart de Mammut et le GRIGRI orange. La fiche montre aussi un descendeur en huit et le geste commun, avec une main qui tient le brin de vie sous le Reverso.',
+      poster: true,
     },
-    photos: [
-      "jul",
-      "pilot",
-      "smart",
-      "tubes"
+    sources: [
+      { url: 'https://media.petzl.com/sfc/servlet.shepherd/version/download/068bK00000nDYPVQA4#page=2', label: 'Petzl · Notice REVERSO, figure 6b' },
+      { url: 'https://www.petzl.com/LU/fr/Sport/Assureurs--descendeurs/HUIT', label: 'Petzl · Descendeur en huit' },
+      { url: 'https://commons.wikimedia.org/wiki/File:Figureeight.saa.jpeg', label: 'Stewartadcock · Photo du huit, CC BY-SA 3.0' },
+      { url: 'https://www.ffme.fr/ffme/securite/tableau-comparatif-des-systemes-dassurage-en-escalade/', label: 'FFME · Comparatif des systèmes d’assurage' },
+      { url: 'https://www.petzl.com/int/fr/operateurs/produits/assureurs-avec-blocage-assiste/grigri/GRIGRI_OPE_a2mw0000002a0uIAAQ.html', label: 'Petzl · GRIGRI et notice' },
+      { url: 'https://www.beal-planet.com/products/birdie', label: 'Beal · BIRDIE et notice' },
+      { url: 'https://commons.wikimedia.org/wiki/File:Petzl_Reverso_orange.jpg', label: 'Wikimedia Commons · Photo du Reverso' },
     ],
-    unknown: "Compare les photos avec ton appareil, puis demande son nom au prof.",
-    icon: "🔎",
-    fact: "Repère le nom gravé sur l’appareil et compare sa silhouette au matériel de ta séance."
   },
   {
     at: 2000,
-    kind: "Ta corde",
-    title: "À toi de parier : quel diamètre pour la corde orange ?",
-    hint: "Fais ton pari, puis découvre son étiquette.",
-    choices: {
-      "9 mm": "Un peu plus épaisse !",
-      "10 mm": "Tu es à un demi-millimètre près !",
-      "10,5 mm": "Pile ! Tu as trouvé le diamètre.",
-      "11 mm": "Tu dépasses d’un demi-millimètre."
+    published: true,
+    kind: 'Culture escalade',
+    title: 'Les prises d’escalade',
+    intro: 'Six prises de main à reconnaître sur le mur.',
+    body: 'Le bac a un rebord profond et la réglette un bord fin pour les bouts des doigts. Le plat est arrondi, sans rebord franc. La pince se serre entre le pouce et les autres doigts. Le bidoigt est une prise à trou où l’on place deux doigts. Sur une inversée, on saisit la prise par-dessous, paume vers le haut. Un même bac peut être monté à l’envers.',
+    image: {
+      src: '/materiel/bonus-2000m-prises.webp',
+      alt: 'Planche du palier des 2 000 m. Six illustrations : bac jaune, réglette rose, plat bleu, pince orange, bidoigt turquoise et inversée violette.',
+      poster: true,
     },
-    unknown: "La réponse est écrite sur l’emballage.",
-    extra: "La Beal Wall Master Unicore photographiée mesure 10,5 mm de diamètre et 20 m de long. Autrefois, les cordes étaient en chanvre. Au XXᵉ siècle, le nylon a pris le relais.",
-    revealPhoto: "corde",
-    source: "https://www.sac-cas.ch/fr/les-alpes/linvention-de-la-corde-moderne-du-chanvre-a-la-fibre-synthetique-18730/",
-    label: "Voir les anciennes cordes",
-    icon: "🟠",
-    fact: "Sur l’étiquette de la corde orange de Vauban, on lit 10,5 mm de diamètre et 20 m de longueur."
+    sources: [
+      { url: 'https://www.culture.gouv.fr/content/download/357550/pdf_file/DGLFLF-Vocabulaire_panlatin_de_lescalade_2024.pdf', label: 'Ministère de la Culture · Vocabulaire de l’escalade' },
+      { url: 'https://www.oqlf.gouv.qc.ca/ressources/bibliotheque/dictionnaires/VocabulairesPDF/vocabulaire-escalade.pdf', label: 'Office québécois de la langue française · Lexique de l’escalade' },
+    ],
   },
-  { at: 2500, kind: 'Tes pieds', title: 'Baskets ou chaussons aujourd’hui ?', hint: 'Regarde tes pieds !', choices: {
-    'En baskets': 'Observe la pointe de ta basket. Compare-la à celle, souvent plus fine, d’un chausson : laquelle masquerait le moins une petite prise ?',
-    'En chaussons': 'Regarde la gomme au bout de ton chausson. On retrouve déjà une semelle lisse sur les « PA », des chaussons mis au point par le grimpeur français Pierre Allain.'
-  }, unknown: 'Un chausson de grimpe se reconnaît notamment à sa semelle en gomme.', extra: 'Il y a plus d’un siècle, certains grimpeurs portaient même des chaussons à semelle de corde. Imagine-les à côté de tes chaussures !',
-    source: 'https://www.sac-cas.ch/fr/les-alpes/chaussons-de-contrebandier-27079/', label: 'Voir une paire ancienne' },
-  { at: 3000, kind: 'Histoires de cordées', title: 'Au sommet, à qui tends-tu le micro ?', hint: 'Choisis la cordée dont tu veux entendre l’histoire en premier.', choices: {
-    'Aux premiers arrivés': '1786. Jacques Balmat et Michel-Gabriel Paccard réalisent la première ascension connue du mont Blanc.',
-    'À une pionnière': '1808. Marie Paradis devient la première femme connue à atteindre le sommet du mont Blanc.',
-    'À Samuel et Luc': '2020. Samuel Ferber et Luc Méheux, chacun amputé d’une partie d’une jambe, atteignent le sommet avec leurs prothèses après une préparation au Club alpin de Colmar.'
-  }, unknown: 'Trois récits, un même sommet. Choisis un portrait à raconter à ton binôme.', gallery: true,
-    source: 'https://www.chamonix.net/francais/actualite/amputes-dun-tibia-ils-ont-gravi-le-mont-blanc', label: 'Lire le récit de Samuel et Luc' },
+  {
+    at: 2500,
+    published: true,
+    kind: 'Les refuges de la voie du Goûter',
+    title: 'Du Nid d’Aigle au Goûter',
+    intro: 'Trois refuges pour se repérer sur la carte.',
+    body: 'On a pris le tramway du Mont-Blanc au Fayet, puis on est passé par le col de Voza et Bellevue. Nous voilà au refuge du Nid d’Aigle, au-dessus du glacier de Bionnassay. La prochaine étape est Tête Rousse, à 3 167 m, puis le refuge du Goûter, à 3 835 m. Ensuite viennent le dôme du Goûter et l’abri Vallot avant le sommet.',
+    image: {
+      src: '/materiel/bonus-2500m-refuges.webp',
+      alt: 'Affiche des 2 500 m avec trois photos des refuges du Nid d’Aigle, de Tête Rousse et du Goûter, dans l’ordre du parcours.',
+      poster: true,
+    },
+    sources: [
+      { url: 'https://commons.wikimedia.org/wiki/File:Refuge_du_Nid-d%27Aigle.jpg', label: 'Refuge du Nid d’Aigle · Rémih, CC BY-SA 4.0' },
+      { url: 'https://commons.wikimedia.org/wiki/File:Tete_Rousse_refuge.jpg', label: 'Refuge de Tête Rousse · William M. Connolley, CC0 1.0' },
+      { url: 'https://commons.wikimedia.org/wiki/File:Refuge_du_Go%C3%BBter_%40_Rognes.jpg', label: 'Refuge du Goûter · Rémih, CC BY-SA 4.0' },
+      { url: 'https://www.saintgervais.com/je-minspire/randonnee-toutes-saisons/le-mont-blanc/les-refuges-du-mont-blanc/', label: 'Les refuges · Saint-Gervais Mont-Blanc' },
+      { url: 'https://www.tramwaydumontblanc.fr/histoire-du-tramway/', label: 'Le trajet du tramway du Mont-Blanc' },
+    ],
+  },
+  {
+    at: 3000,
+    published: true,
+    kind: 'Histoire de l’escalade',
+    title: 'L’escalade à la française',
+    intro: 'De Bleau aux podiums, cinq étapes de l’histoire de l’escalade française.',
+    body: 'Dans les années 1930, Pierre Allain et les grimpeurs de Bleau s’entraînent sur les blocs de grès de Fontainebleau. En 1982, La Vie au bout des doigts, avec Patrick Edlinger, fait découvrir l’escalade libre en falaise au grand public. Catherine Destivelle gagne à Bardonnèche en 1985. Isabelle Patissier remporte le premier championnat de France de difficulté en 1987–1988. Dans les années 1990, François Legrand est trois fois champion du monde de difficulté et Liv Sansoz décroche deux titres, en 1997 et 1999. Mickaël Mawem est champion du monde de bloc en 2023 et Solenne Piret remporte son cinquième titre mondial de para-escalade en 2025.',
+    image: {
+      src: '/materiel/bonus-3000m-escalade-a-la-francaise.webp',
+      alt: 'Frise illustrée en cinq étapes à lire de bas en haut, de Pierre Allain à Fontainebleau aux titres mondiaux de Mickaël Mawem et de Solenne Piret.',
+      poster: true,
+    },
+    sources: [
+      { url: 'https://catalogue.bnf.fr/ark:/12148/cb11929812n', label: 'BnF · Pierre Allain' },
+      { url: 'https://www.film-documentaire.fr/4DACTION/w_fiche_film/59463_0', label: 'Film-documentaire.fr · La Vie au bout des doigts' },
+      { url: 'https://www.ffme.fr/escalade/competition/resultats-escalade-1988-2006/', label: 'FFME · Résultats historiques' },
+      { url: 'https://www.worldclimbing.com/news/france-s-mawem-takes-men-s-boulder-world-championships-title-at-bern-2023', label: 'World Climbing · Mickaël Mawem, 2023' },
+      { url: 'https://www.ffme.fr/pottier-champion-du-monde-boutel-menard-et-moineau-en-bronze/', label: 'FFME · Solenne Piret, 2025' },
+    ],
+  },
   {
     at: 3500,
-    kind: "Ton style",
-    title: "Bloc, vitesse ou difficulté ?",
-    hint: "Choisis une discipline pour découvrir son palmarès ou jouer les commentateurs.",
-    choices: {
-      "Le bloc": "En France, Oriane Bertone et Max Bertone ont remporté les titres seniors de bloc en 2026. Aux Mondiaux de Séoul en 2025, les titres sont revenus à la Slovène Janja Garnbret et au Japonais Sorato Anraku. Le Français Mejdi Schalck y a décroché l’argent.",
-      "La vitesse": "À Vauban, on a deux voies officielles de vitesse junior, avec pad de départ et chrono. Imagine deux élèves côte à côte. À toi de commenter les trois dernières secondes : qui termine en premier et quel temps s’affiche ?",
-      "La difficulté": "« Encore une prise ! Jusqu’où ira-t-elle sur cette longue voie ? » Fais monter le suspense sans prononcer le mot « grimper »."
+    published: true,
+    kind: 'Escalade de compétition',
+    title: 'L’escalade française',
+    intro: 'Six athlètes, trois disciplines.',
+    body: 'En bloc, Oriane Bertone et Mejdi Schalck remportent chacun l’argent aux Mondiaux de Séoul en 2025. En difficulté, Manon Hily décroche le bronze en Coupe du monde à Briançon en 2023 et Max Bertone l’argent à Bali en 2025. En vitesse, Capucine Viglione et Jérôme Morel établissent en 2026 deux records de France sur 15 m, en 6,46 s et 4,99 s.',
+    image: {
+      src: '/materiel/bonus-3500m-escalade-francaise.webp',
+      alt: 'Affiche des 3 500 m. Trois scènes illustrent le bloc, la difficulté et la vitesse.',
+      poster: true,
     },
-    unknown: "Essaie la vitesse : ton binôme annonce le départ et tu commentes l’arrivée sur les voies de Vauban !",
-    choiceSources: {
-      "Le bloc": [
-        [
-          "Championnat de France 2026 · FFME",
-          "https://www.ffme.fr/les-bertone-champions-de-france-de-bloc-2026/"
-        ],
-        [
-          "Mondiaux féminins 2025 · World Climbing",
-          "https://www.worldclimbing.com/events/ifsc-climbing-world-championships-seoul-2025/news/garnbret-adds-boulder-gold-to-ever-growing-number-of-world-titles"
-        ],
-        [
-          "Mondiaux masculins 2025 · World Climbing",
-          "https://www.worldclimbing.com/events_old/ifsc-climbing-world-championships-seoul-2025/news/anraku-wins-world-title-in-more-last-gasp-gold-drama"
-        ]
-      ]
-    }
+    sources: [
+      { url: 'https://www.ffme.fr/championnat-du-monde-2025-le-recap/', label: 'FFME · Bilan des Mondiaux de Séoul 2025' },
+      { url: 'https://www.ffme.fr/manon-hily-decroche-le-bronze-a-briancon/', label: 'FFME · Manon Hily à Briançon' },
+      { url: 'https://www.ffme.fr/max-bertone-en-argent-sur-la-difficulte-a-bali-ind/', label: 'FFME · Max Bertone à Bali' },
+      { url: 'https://www.ffme.fr/equipes-de-france-descalade/records-de-france-de-vitesse/', label: 'FFME · Records de France de vitesse' },
+    ],
   },
   {
     at: 4000,
-    kind: "Mission glacier",
-    title: "Deux photos du même glacier : que regardes-tu ?",
-    hint: "Choisis un indice à suivre dans le paysage.",
-    choices: {
-      "Le bout du glacier": "Bien vu : tu peux repérer le front du glacier par rapport à un rocher fixe et voir si son extrémité a reculé.",
-      "La hauteur de la glace": "Bonne piste : à la Mer de Glace, la surface s’est abaissée. Depuis le Montenvers, il fallait descendre toujours plus de marches pour la rejoindre."
+    published: true,
+    kind: 'Portrait de grimpeur',
+    title: 'Seb Bouin, du Verdon au 9c',
+    intro: 'Retour sur la première ascension de DNA.',
+    body: 'Originaire de Draguignan, Sébastien Bouin découvre l’escalade avec sa mère et se spécialise en falaise. En 2019, il équipe DNA à la Ramirole, dans les gorges du Verdon. Après environ 150 jours de travail, il enchaîne cette voie en fort dévers d’environ 50 mètres en 2022 et propose la cotation 9c. En 2026, l’Autrichien Jakob Schubert réussit la première répétition et confirme la cotation. C’est alors la plus haute cotation confirmée sur une voie d’escalade sportive.',
+    image: {
+      src: '/materiel/bonus-4000m-portrait-seb-bouin.webp',
+      alt: 'Affiche des 4 000 m. Portrait illustré de Seb Bouin devant les gorges du Verdon et frise retraçant l’histoire de DNA.',
+      poster: true,
     },
-    unknown: "Choisis un gros rocher immobile comme repère. Sur les deux photos, où arrive la glace par rapport à lui ?",
-    source: "https://lejournal.cnrs.fr/videos/le-cri-glacant-du-glacier",
-    label: "Voir le glacier avec les chercheurs",
-    icon: "🧊",
-    fact: "La Mer de Glace a reculé et sa surface s’est abaissée. Un repère fixe, comme un gros rocher, aide à comparer les photos."
+    sources: [
+      { url: 'https://eu.blackdiamondequipment.com/fr/blogs/athletes/seb-bouin', label: 'Black Diamond · Portrait de Seb Bouin' },
+      { url: 'https://www.outside.fr/seb-bouin-enchaine-dna-sans-doute-le-deuxieme-9c-de-lhistoire-de-lescalade/', label: 'Outside · Seb Bouin enchaîne DNA' },
+      { url: 'https://alpinemag.fr/escalade-jakob-schubert-reussit-dna-9c-seb-bouin-verdon-video/', label: 'Alpine Mag · La première répétition de DNA' },
+      { url: 'https://www.planetmountain.com/en/news/interviews/jakob-schubert-the-dna-9c-interview.html', label: 'PlanetMountain · Entretien avec Jakob Schubert' },
+    ],
   },
   {
     at: 4500,
-    icon: "🏅",
-    kind: "Culture escalade",
-    title: "Qui a remporté les titres en difficulté ?",
-    hint: "Touche une catégorie pour découvrir son champion ou sa championne.",
-    choices: {
-      "Championne de France": "Manon Hily 🇫🇷. À Saint-Étienne en 2026, elle a remporté son quatrième titre de France consécutif en difficulté.",
-      "Champion de France": "Victor Guillermin 🇫🇷. Deuxième après les qualifications, il a remporté la finale du championnat de France 2026 à Saint-Étienne.",
-      "Championne du monde": "Janja Garnbret 🇸🇮. À Séoul en 2025, la Slovène a remporté son troisième titre mondial en difficulté. Elle est la seule à avoir terminé la voie de la finale féminine.",
-      "Champion du monde": "Dohyun Lee 🇰🇷. Le Sud-Coréen a décroché son premier titre mondial en difficulté à Séoul, sa ville natale, en 2025."
+    published: true,
+    kind: 'Portraits de grimpeurs',
+    title: 'Trois figures de l’escalade',
+    intro: 'Adam Ondra, Alex Honnold et Janja Garnbret.',
+    body: 'En 2017, Adam Ondra enchaîne Silence dans la grotte de Flatanger, en Norvège, et propose le premier 9c. La même année, Alex Honnold réalise la première ascension d’El Capitan en solo intégral par la voie Freerider, dans le Yosemite. Janja Garnbret devient championne du monde en difficulté à Séoul en 2025 et enchaîne Bibliographie, un 9b+ en falaise, à Céüse en 2026.',
+    image: {
+      src: '/materiel/bonus-4500m-trois-figures.webp?v=49',
+      alt: 'Affiche des 4 500 m. Trois portraits illustrés. Adam Ondra grimpe Silence à Flatanger, d’après une photo de Pavel Blazek. Alex Honnold est au Yosemite et Janja Garnbret grimpe en salle.',
+      poster: true,
     },
-    unknown: "Choisis un titre à découvrir. Les titres français datent de 2026, et les titres mondiaux de Séoul 2025.",
     sources: [
-      [
-        "Résultats français · FFME",
-        "https://www.ffme.fr/hily-et-guillermin-championnes-et-champions-de-france-de-difficulte-2026/"
-      ],
-      [
-        "Résultats mondiaux · World Climbing",
-        "https://www.worldclimbing.com/news/lee-and-garnbret-take-lead-world-titles"
-      ]
-    ]
+      { url: 'https://commons.wikimedia.org/wiki/File:Adam_Ondra_climbing_Silence_9c_by_PAVEL_BLAZEK_3_-_Cropped.jpg', label: 'Pavel Blazek · Adam Ondra dans Silence · CC BY 4.0' },
+    ],
   },
   {
     at: 4807,
-    icon: "⏱️",
-    kind: "Culture escalade",
-    title: "Au sommet, place aux champions de vitesse",
-    hint: "À Vauban, tu as deux voies de vitesse junior avec pad de départ et chrono. Découvre les athlètes qui ont remporté les titres seniors.",
-    choices: {
-      "Championne de France": "Capucine Viglione 🇫🇷. Elle a remporté le championnat de France 2026 et signé un temps de 6,466 s en qualifications.",
-      "Champion de France": "Marceau Garnier 🇫🇷. Il a remporté le championnat de France de vitesse 2026 organisé dans l’Aube.",
-      "Championne du monde": "Aleksandra Mirosław 🇵🇱. La Polonaise a remporté le titre mondial 2025 à Séoul en 6,03 s, un record du monde au moment de la course.",
-      "Champion du monde": "Long Jianguo 🇨🇳. Le Chinois a remporté la finale des Mondiaux de Séoul 2025 en 4,80 s."
+    published: true,
+    kind: 'Sommet',
+    title: 'Vauban au sommet',
+    intro: 'Cinq vues du massif du Mont Blanc.',
+    body: 'Séance après séance, les voies réussies au lycée ont fait avancer toute l’AS. Le drapeau Vauban marque l’arrivée sur la carte.',
+    virtualTour: {
+      label: 'Faire l’ascension virtuelle à 360°',
+      url: 'https://st-gervais.tartinvillephoto.com/vv/ascension-virtuelle-mt-Blanc.html',
     },
-    unknown: "Choisis un titre à découvrir. Sur une voie de vitesse, quelques centièmes peuvent changer l’issue d’un duel.",
-    sources: [
-      [
-        "Résultats français · FFME",
-        "https://www.ffme.fr/capucine-viglione-et-marceau-garnier-sacres-championne-et-champion-de-france-de-vitesse-2026/"
-      ],
-      [
-        "Mondiaux féminins · World Climbing",
-        "https://www.worldclimbing.com/events_old/ifsc-climbing-world-championships-seoul-2025/news/miroslaw-breaks-world-record-on-the-way-to-women-s-speed-title"
-      ],
-      [
-        "Mondiaux masculins · World Climbing",
-        "https://www.worldclimbing.com/events/ifsc-climbing-world-championships-seoul-2025/news/consistency-key-for-long-s-speed-world-title-win"
-      ]
-    ]
-  }
+    slides: [
+      {
+        title: 'Depuis le lac Blanc',
+        src: '/materiel/sommet-lac-blanc.webp',
+        alt: 'Vue sur les sommets enneigés du massif au-delà des eaux turquoise du lac Blanc.',
+        author: 'Guilhem Vellut',
+        source: 'https://commons.wikimedia.org/wiki/File:Mont_Blanc_@_Lac_Blanc_@_Chamonix_(51486759213).jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+      },
+      {
+        title: 'Le massif depuis Combloux',
+        src: '/materiel/sommet-combloux.webp',
+        alt: 'Le mont Blanc et ses sommets voisins éclairés au-dessus des versants boisés.',
+        author: 'Rémih',
+        source: 'https://commons.wikimedia.org/wiki/File:Mont_Blanc_@_Combloux.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      {
+        title: 'Le versant italien',
+        src: '/materiel/sommet-face-sud.webp',
+        alt: 'La face sud du mont Blanc, avec des parois sombres qui contrastent avec la neige du sommet.',
+        author: 'Stefano Caldera',
+        source: 'https://commons.wikimedia.org/wiki/File:Mont_Blanc_-_South_face.jpg',
+        license: 'CC BY-SA 2.0 FR',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/fr/',
+      },
+      {
+        title: 'Depuis l’aiguille du Midi',
+        src: '/materiel/sommet-aiguille-du-midi.webp',
+        alt: 'Le sommet du mont Blanc et les arêtes enneigées vus depuis l’aiguille du Midi.',
+        author: 'Kaikanne',
+        source: 'https://commons.wikimedia.org/wiki/File:Mont_Blanc_from_Aiguille_du_Midi.jpg',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+      },
+      {
+        title: 'Sur l’arête des Bosses',
+        src: '/materiel/sommet-arete-bosses.webp',
+        alt: 'Des cordées progressent sur l’arête des Bosses. L’aiguille de Bionnassay est visible à l’arrière-plan.',
+        author: 'Radu Vatcu',
+        source: 'https://commons.wikimedia.org/wiki/File:Spre_varf.jpg',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+      },
+    ],
+    map: true,
+  },
 ];

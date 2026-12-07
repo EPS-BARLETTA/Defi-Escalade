@@ -1,6 +1,11 @@
-# Défi Mont Blanc · AS Escalade Vauban
+# Défi Escalade · Du Mont-Blanc à l’Everest
 
-Suivi collectif du défi de 4 807 m. `/` affiche la page de garde. `/suivi` montre la progression et les capsules. `/demo` simule les paliers dans le navigateur. `/compteur` permet d’ajouter une voie terminée avec un code de séance. `/prof` permet d’ouvrir et fermer une séance et de corriger les saisies.
+L’AS Escalade Vauban cumule les mètres gravis vers deux sommets. Le Mont-Blanc est atteint à 4 807 m cumulés. L’Everest se débloque à ce seuil et se termine à 13 656 m cumulés. Tout mètre supplémentaire franchissant le premier seuil compte pour la deuxième étape. La liste des sommets visibles se règle dans `public/peaks.js`. Les autres sommets gardent leurs visuels, leurs parcours et leurs bonus.
+
+- `/` affiche la page de garde et `/expedition` le suivi global.
+- `/suivi` et `/sommet/everest` donnent accès au détail des étapes.
+- `/expedition?demo=1` simule le parcours, et `/demo` permet de tester les paliers du Mont-Blanc.
+- `/compteur` permet d’ajouter une voie terminée avec un code de séance. `/prof` permet d’ouvrir et de fermer les séances et de corriger les saisies.
 
 ## Exploitation
 

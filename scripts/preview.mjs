@@ -4,7 +4,7 @@ import { localDb } from './local-db.mjs';
 
 execFileSync(process.execPath, ['scripts/build.mjs']);
 const { default: worker } = await import('../dist/server/index.js');
-const env = { DB: localDb(), TEACHER_KEY: 'test-local' };
+const env = { DB: localDb(), TEACHER_KEY: process.env.TEACHER_KEY || '' };
 const portArgument = process.argv.indexOf('--port');
 const port = Number(portArgument > 0 ? process.argv[portArgument + 1] : process.env.PORT || 3000);
 createServer(async (incoming, outgoing) => {

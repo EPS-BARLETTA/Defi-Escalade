@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { localDb } from './local-db.mjs';
 import { api } from '../worker.mjs';
 import { bonus } from '../public/bonus.js';
+import { mapProgress, routePrefix } from '../public/expedition.js';
+import { panoramas } from '../public/panoramas.js';
 
 test('compteur collectif, reprise sans doublon et corrections', async () => {
   const env = { DB: localDb(), TEACHER_KEY: 'test-local' };
@@ -36,13 +38,15 @@ test('compteur collectif, reprise sans doublon et corrections', async () => {
   assert.deepEqual(await (await query('/api/progress')).json(), { meters: 9, routes: 1, sessions: 1 });
 });
 
-test('les neuf paliers de 500 mètres et le sommet ont une capsule sourcée', () => {
+test('les neuf paliers de 500 mètres et le sommet ont une page de carnet', () => {
   assert.deepEqual(bonus.map(item => item.at), [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 4807]);
+  assert.equal(bonus[0].published, true);
   for (const item of bonus) {
-    assert(item.title && item.hint && item.unknown);
-    assert(Object.keys(item.choices).length >= 2);
-    assert(Object.values(item.choices).every(Boolean));
-    if (item.source) assert(new URL(item.source).protocol === 'https:' && item.label);
+    assert(item.title && item.kind && item.intro && item.body);
+    for (const source of item.sources ?? (item.source ? [item.source] : [])) {
+      assert(new URL(source.url).protocol === 'https:' && source.label);
+    }
+    if (item.image) assert(item.image.src.startsWith('/materiel/') && item.image.alt && (item.image.caption || item.image.poster));
   }
 });
 
@@ -86,4 +90,61 @@ test('code prof accentué et en-tête mal encodé', async () => {
   assert.equal((await attempt(encodeURIComponent(env.TEACHER_KEY))).status, 200);
   assert.equal((await attempt(encodeURIComponent('Une cle pour la seance'))).status, 401);
   assert.equal((await attempt('%E')).status, 401);
+});
+
+test('l’Everest se débloque après le Mont-Blanc et reçoit les mètres en plus', async () => {
+  const { activeStage, expeditionGoal, stages, stageProgress } = await import('../public/peaks.js');
+  assert.deepEqual(stages.map(stage => stage.id), ['mont-blanc', 'everest']);
+  assert.equal(expeditionGoal, 13656);
+  for (const [index, stage] of stages.entries()) {
+    assert.equal(activeStage(stage.start).id, stage.id);
+    assert.equal(stageProgress(stage, stage.start), 0);
+    assert.equal(stageProgress(stage, stage.end - 1), stage.goal - 1);
+    assert.equal(stageProgress(stage, stage.end), stage.goal);
+    assert.equal(activeStage(stage.end)?.id, stages[index + 1]?.id);
+  }
+
+  const [montBlanc, everest] = stages;
+  assert.equal(stageProgress(everest, 4806), 0);
+  assert.equal(stageProgress(montBlanc, 4815), 4807);
+  assert.equal(stageProgress(everest, 4815), 8);
+  assert.equal(activeStage(expeditionGoal + 9), null);
+});
+
+test('le tracé gravi est un seul segment continu du départ au palier choisi', () => {
+  const line = 'M0,0 30,0 30,40 0,40';
+  const prefix = routePrefix(line);
+  assert.equal(prefix(0), '');
+  assert.equal(prefix(10), 'M0,0 10,0');
+  assert.equal(prefix(80), 'M0,0 30,0 30,40 20,40');
+  assert.equal(prefix(40), 'M0,0 30,0 30,10');
+  assert.equal(prefix(100), line);
+});
+
+test('les tranches de 500 m ont la même longueur sur le Puncak Jaya', () => {
+  const view = panoramas['puncak-jaya'];
+  const prefix = routePrefix(view.line);
+  const length = path => {
+    const points = path.slice(1).split(' ').map(pair => pair.split(',').map(Number));
+    return points.slice(1).reduce((sum, point, index) =>
+      sum + Math.hypot(point[0] - points[index][0], point[1] - points[index][1]), 0);
+  };
+  assert.equal(view.progress, undefined);
+  const step = length(view.line) * 500 / 4884;
+  for (let i = 1; i <= 9; i++) {
+    assert.ok(Math.abs(length(prefix(i * 50000 / 4884)) - i * step) < 1e-8);
+  }
+  for (const { ratio, point } of view.bonuses) {
+    const endpoint = prefix(100 * ratio).split(' ').at(-1).split(',').map(Number);
+    assert.ok(Math.hypot(endpoint[0] - point[0], endpoint[1] - point[1]) < 1e-8);
+  }
+});
+
+test('les deux vues de l’Everest progressent ensemble', () => {
+  const projection = panoramas.everest.progress;
+  assert.equal(mapProgress(0, projection), 0);
+  assert.equal(mapProgress(100, projection), 100);
+  for (let mapPercent = 1; mapPercent < 100; mapPercent++) {
+    assert.ok(Math.abs(mapProgress(projection[mapPercent], projection) - mapPercent) < 1e-8);
+  }
 });
