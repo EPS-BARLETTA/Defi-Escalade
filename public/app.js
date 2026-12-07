@@ -66,9 +66,9 @@ function coverPage() {
       <section class="expedition-stage" aria-labelledby="expedition-title">
         <div class="expedition-copy">
           <p class="expedition-kicker"><span class="expedition-signal"></span> LE GRAND DÉFI</p>
-          <h1 id="expedition-title">DÉFI <span>ESCALADE</span><em>LES 5 CONTINENTS</em></h1>
-          <p class="expedition-lead">Cinq sommets. Une seule cordée. Chaque voie gravie nous rapproche du prochain sommet.</p>
-          <div class="expedition-actions"><a class="expedition-primary" href="${new URL('../index.html?suivi=1', import.meta.url).href}">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 05 · MONT-BLANC</span></div>
+          <h1 id="expedition-title">DÉFI <span>ESCALADE</span><em>DU MONT-BLANC À L’EVEREST</em></h1>
+          <p class="expedition-lead">Chaque voie gravie nous rapproche du Mont-Blanc, puis de l’Everest.</p>
+          <div class="expedition-actions"><a class="expedition-primary" href="${new URL('../index.html?suivi=1', import.meta.url).href}">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 02 · MONT-BLANC</span></div>
         </div>
         <div class="expedition-mountain" role="img" aria-label="Montagne stylisée avec une voie rose qui s'anime du pied jusqu'au sommet">
           <div class="expedition-orbit orbit-one"></div><div class="expedition-orbit orbit-two"></div>
@@ -89,14 +89,14 @@ function coverPage() {
           <div class="expedition-mountain-label"><span>PREMIÈRE DESTINATION</span><strong>MONT-BLANC</strong><small>EUROPE · 4 807 M</small></div>
         </div>
       </section>
-      <section class="expedition-destinations" aria-label="Les cinq sommets de l'expédition">
-        <div class="expedition-destinations-heading"><span>NOTRE ITINÉRAIRE</span><span>05 SOMMETS · 05 CONTINENTS</span></div>
+      <section class="expedition-destinations" aria-label="Les deux sommets de l'expédition">
+        <div class="expedition-destinations-heading"><span>NOTRE ITINÉRAIRE</span><span>2 SOMMETS · 13 656 M À GRAVIR</span></div>
         <ol class="expedition-peaks">
           <li class="is-current"><a class="expedition-peak-link" href="${new URL('../index.html?suivi=1', import.meta.url).href}"><img class="expedition-peak-art" src="${siteAsset('mont-blanc-paysage.webp')}" alt="Paysage du Mont-Blanc" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">VOIR LE PARCOURS ↗</span></a></li>
-          <li><img class="expedition-peak-art" src="${siteAsset('kilimandjaro.webp')}" alt="Paysage du Kilimandjaro" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">02 · AFRIQUE</span><strong>Kilimandjaro</strong><small>5 895 m</small></li>
-          <li><img class="expedition-peak-art" src="${siteAsset('puncak-jaya.webp')}" alt="Paysage du Puncak Jaya" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">03 · OCÉANIE</span><strong>Puncak Jaya</strong><small>4 884 m</small></li>
-          <li><img class="expedition-peak-art" src="${siteAsset('aconcagua.webp')}" alt="Paysage du Aconcagua" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">04 · AMÉRIQUES</span><strong>Aconcagua</strong><small>6 961 m</small></li>
-          <li><img class="expedition-peak-art" src="${siteAsset('everest.webp')}" alt="Paysage du Everest" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">05 · ASIE</span><strong>Everest</strong><small>8 848,86 m</small></li>
+          <li hidden><img class="expedition-peak-art" src="${siteAsset('kilimandjaro.webp')}" alt="Paysage du Kilimandjaro" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">02 · AFRIQUE</span><strong>Kilimandjaro</strong><small>5 895 m</small></li>
+          <li hidden><img class="expedition-peak-art" src="${siteAsset('puncak-jaya.webp')}" alt="Paysage du Puncak Jaya" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">03 · OCÉANIE</span><strong>Puncak Jaya</strong><small>4 884 m</small></li>
+          <li hidden><img class="expedition-peak-art" src="${siteAsset('aconcagua.webp')}" alt="Paysage du Aconcagua" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">04 · AMÉRIQUES</span><strong>Aconcagua</strong><small>6 961 m</small></li>
+          <li><img class="expedition-peak-art" src="${siteAsset('everest.webp')}" alt="Paysage de l’Everest" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">02 · ASIE</span><strong>Everest</strong><small>8 849 m</small></li>
         </ol>
       </section>
       <footer class="expedition-footer"><img src="${siteAsset('logo-defi-mont-blanc.png')}" alt="Logo original Défi Mont Blanc" width="220"><span>ENSEMBLE, PLUS HAUT.</span><a href="/prof">Espace professeur</a></footer>
