@@ -80,6 +80,7 @@ async function correctCount(db, { id, routes, expected }) {
 }
 
 async function teacher(request, db, path, secret) {
+  if (!secret) return error('Code professeur non configuré sur le serveur (secret TEACHER_KEY absent).', 503);
   if (!await authorized(request, secret)) return error('Code professeur incorrect.', 401);
   if (request.method === 'GET' && path === '/api/teacher') {
     const session = Number(new URL(request.url).searchParams.get('session'));
