@@ -41,6 +41,15 @@ jobs:
           s=c.read_text().replace("url('/patchwork-", "url('./patchwork-")
           c.write_text(s)
           PY
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d8e87bac85e610394672f63f08a7408d3acc1f8
+          path: application-reference
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reprendre la page de garde de l’application
+        run: node scripts/build-pages-cover.mjs application-reference/public _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
