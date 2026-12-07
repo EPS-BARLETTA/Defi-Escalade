@@ -476,3 +476,5 @@ a.btn { display:inline-flex; align-items:center; text-decoration:none; }
 .summit-gallery-position { color:var(--muted); font-variant-numeric:tabular-nums; }
 #bonus-dialog .bonus-virtual-link { display:table; margin:12px 0; }
 #bonus-dialog .bonus-virtual-link ~ .bonus-source { margin-right:12px; font-size:.85rem; }
+
+.counter-logo--everest { width: auto; display: inline-flex; padding: 8px 14px; }

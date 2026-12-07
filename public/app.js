@@ -1,5 +1,5 @@
 import { bonus } from './bonus.js?v=26';
-import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover } from './expedition.js?v=28';
+import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=29';
 import { stages } from './peaks.js?v=3';
 
 const goal = 4807;
@@ -158,7 +158,7 @@ function publicPage(demo = false) {
         <div>
           <p class="overline">Défi collectif</p>
           <h1 class="map-title">${challengeLogo()}</h1>
-          <p class="intro">Au lycée Vauban, les élèves de l’AS Escalade additionnent les mètres de chaque voie réussie. Leur objectif collectif est d’atteindre les 4 807 m du Mont-Blanc, tout en contribuant au ZENOS Tour.</p>
+          <p class="intro">Au lycée Vauban, les élèves de l’AS Escalade additionnent les mètres de chaque voie réussie. Leur objectif collectif est d’atteindre les 4 807 m du Mont-Blanc, puis de poursuivre vers l’Everest.</p>
           <div class="readout"><strong id="meters">–</strong><span> / 4 807 m</span></div>
           <div class="track" role="progressbar" aria-label="Progression du défi" aria-valuemin="0" aria-valuemax="4807"><div style="width:0%"></div></div>
           <div class="hero-meta" id="meta">Chargement de la progression…</div>
@@ -423,7 +423,7 @@ function counterPage() {
   main.innerHTML = `
     <div class="app-shell ${ipad ? 'ipad-counter' : ''}">
       <div class="counter-top">
-        ${challengeLogo({ counter: true })}
+        <span id="counter-logo">${challengeLogo({ counter: true })}</span>
         <button class="btn counter-fullscreen" type="button" id="toggle-fullscreen" aria-pressed="false">Plein écran</button>
       </div>
       <h1>Compteur de voies</h1>
@@ -612,8 +612,20 @@ function counterPage() {
       }
     }
   }
-  document.addEventListener('visibilitychange', syncTotals);
-  setInterval(syncTotals, 12000);
+  // Après le sommet du Mont-Blanc, le compteur affiche le logo du défi Everest.
+  let everestShown = false;
+  async function syncLogo() {
+    if (everestShown || document.hidden) return;
+    try {
+      const { meters } = await api('progress');
+      if (meters < goal) return;
+      everestShown = true;
+      main.querySelector('#counter-logo').innerHTML = `<span class="counter-logo counter-logo--everest">${everestBadge()}</span>`;
+    } catch { /* Le logo du Mont-Blanc reste affiché. */ }
+  }
+  syncLogo();
+  document.addEventListener('visibilitychange', () => { syncTotals(); syncLogo(); });
+  setInterval(() => { syncTotals(); syncLogo(); }, 12000);
 }
 
 function teacherPage() {

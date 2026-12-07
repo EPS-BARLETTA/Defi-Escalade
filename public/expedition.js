@@ -98,7 +98,7 @@ export function expeditionDemoLinks(current = '') {
   </div></nav>`;
 }
 
-function everestBadge() {
+export function everestBadge() {
   return `<span class="everest-badge">
     <span class="everest-badge-mark" aria-hidden="true">
       <span class="everest-badge-guide"></span>
