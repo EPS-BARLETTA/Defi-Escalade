@@ -1,0 +1,31 @@
+name: Vérifier le redéploiement du Défi Escalade
+on:
+  push:
+    branches: [version-site-mont-blanc-everest]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run build
+      - name: Vérifier la configuration Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DEFI_ESCALADE_CF_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.DEFI_ESCALADE_CF_ACCOUNT_ID }}
+          TEACHER_KEY: ${{ secrets.DEFI_ESCALADE_TEACHER_KEY }}
+        run: |
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TEACHER_KEY; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Configuration manquante pour $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
