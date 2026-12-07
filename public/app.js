@@ -1,14 +1,15 @@
-import { bonus } from './bonus.js?v=8';
+import { bonus } from './bonus.js?v=26';
+import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover } from './expedition.js?v=28';
+import { stages } from './peaks.js?v=3';
 
-const siteAsset = (file) => new URL(file, import.meta.url).href;
-const sitePage = (file) => new URL(file, import.meta.url).href;
 const goal = 4807;
+const nidDAigle = 2372;
 const main = document.querySelector('#main');
 const format = new Intl.NumberFormat('fr-FR');
 const whole = (value) => format.format(value);
 const routesText = (count) => whole(count) + (count === 1 ? ' voie' : ' voies');
 const waypoint = [
-  [2372, 'Nid d’Aigle'],
+  [nidDAigle, 'Nid d’Aigle'],
   [3167, 'Refuge de Tête Rousse'],
   [3835, 'Refuge du Goûter'],
   [4304, 'Dôme du Goûter'],
@@ -52,58 +53,95 @@ function node(tag, text, className) {
   return element;
 }
 
+function createSummitGallery(item) {
+  const gallery = node('section', '', 'summit-gallery');
+  gallery.setAttribute('aria-label', item.galleryLabel ?? 'Diaporama du Mont Blanc');
+  const photo = document.createElement('img');
+  const figure = node('figure', '', 'summit-gallery-figure');
+  const caption = document.createElement('figcaption');
+  const title = node('strong', '', 'summit-gallery-title');
+  title.setAttribute('role', 'status');
+  const credit = node('div', '', 'summit-gallery-credit');
+  const author = document.createElement('a');
+  const license = document.createElement('a');
+  for (const link of [author, license]) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+  credit.append(author, ' · ', license);
+  caption.append(title, credit);
+  figure.append(photo, caption);
+
+  const nav = node('div', '', 'summit-gallery-nav');
+  const previous = node('button', 'Précédente', 'btn secondary');
+  const next = node('button', 'Suivante', 'btn secondary');
+  previous.type = 'button';
+  next.type = 'button';
+  const position = node('span', '', 'summit-gallery-position');
+  position.setAttribute('aria-hidden', 'true');
+  nav.append(previous, position, next);
+
+  let index = 0;
+  function show(step) {
+    index = (index + step + item.slides.length) % item.slides.length;
+    const slide = item.slides[index];
+    photo.alt = slide.alt;
+    photo.src = slide.src;
+    title.textContent = slide.title;
+    position.textContent = (index + 1) + ' / ' + item.slides.length;
+    author.href = slide.source;
+    author.textContent = slide.author;
+    license.href = slide.licenseUrl;
+    license.textContent = slide.license;
+  }
+  previous.onclick = () => show(-1);
+  next.onclick = () => show(1);
+  gallery.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  gallery.append(figure, nav);
+  show(0);
+  return gallery;
+}
+
+function challengeLogo({ cover = false, counter = false } = {}) {
+  const alt = cover ? 'Défi Mont Blanc · AS Escalade Lycée Vauban' : 'Défi Mont Blanc';
+  const bursts = cover ? [[206, 22], [146, -7], [263, -15]].map(([x, y]) => `
+    <g transform="translate(${x} ${y})">
+      <g class="logo-sparks">
+        <path d="M0 -22v-17 M15 -16l13 -14 M22 0h19 M15 16l13 13 M0 22v18 M-15 16l-13 13 M-22 0h-19 M-15 -16l-13 -14"/>
+        <path d="M9 -21l5 -12 M21 -9l13 -5 M21 9l13 5 M9 21l5 12 M-9 21l-5 12 M-21 9l-13 5 M-21 -9l-13 -5 M-9 -21l-5 -12"/>
+      </g>
+    </g>`).join('') : '';
+  return `<span class="challenge-logo${cover ? ' challenge-logo--cover' : ''}${counter ? ' counter-logo' : ''}">
+    <span class="challenge-logo-art">
+      <img src="/logo-defi-mont-blanc.png" width="2172" height="724" alt="${alt}">
+      <svg viewBox="0 0 680 226.667" aria-hidden="true" focusable="false">
+        <path class="logo-ascent" pathLength="100" d="M147 158 L190 145 Q202 142 193 139 L136 121 Q127 118 135 113 L162 102 Q167 100 170 94 L205 28"/>
+        ${bursts}
+      </svg>
+      ${cover ? '<span class="logo-summit-message" aria-hidden="true"><span>AS ESCALADE</span><span>Lycée Vauban</span></span>' : ''}
+    </span>
+  </span>`;
+}
+
 function coverPage() {
-  document.body.classList.add('cover-page', 'expedition-cover');
+  document.body.classList.add('cover-page');
   document.querySelector('.mast').hidden = true;
   document.querySelector('.footer').hidden = true;
   main.innerHTML = `
-    <div class="expedition-sky" aria-hidden="true"><div class="expedition-glow"></div><div class="expedition-stars"></div></div>
-    <div class="expedition-shell">
-      <header class="expedition-header">
-        <div class="expedition-identity"><img src="${siteAsset('logo-as-vauban.png')}" alt="" width="58" height="58"><span>AS ESCALADE <small>LYCÉE VAUBAN · LUXEMBOURG</small></span></div>
-        <span class="expedition-edition">UNE EXPÉDITION COLLECTIVE</span>
-      </header>
-      <section class="expedition-stage" aria-labelledby="expedition-title">
-        <div class="expedition-copy">
-          <p class="expedition-kicker"><span class="expedition-signal"></span> LE GRAND DÉFI</p>
-          <h1 id="expedition-title">DÉFI <span>ESCALADE</span><em>DU MONT-BLANC À L’EVEREST</em></h1>
-          <p class="expedition-lead">Chaque voie gravie nous rapproche du Mont-Blanc, puis de l’Everest.</p>
-          <div class="expedition-actions"><a class="expedition-primary" href="${new URL('../index.html?suivi=1', import.meta.url).href}">Découvrir l’ascension <span aria-hidden="true">↗</span></a><span class="expedition-stage-label">01 / 02 · MONT-BLANC</span></div>
-        </div>
-        <div class="expedition-mountain" role="img" aria-label="Montagne stylisée avec une voie rose qui s'anime du pied jusqu'au sommet">
-          <div class="expedition-orbit orbit-one"></div><div class="expedition-orbit orbit-two"></div>
-          <svg class="expedition-art" viewBox="0 0 640 590" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><linearGradient id="mountain-fill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7e9cae"/><stop offset=".42" stop-color="#31566d"/><stop offset="1" stop-color="#102c42"/></linearGradient><linearGradient id="mountain-side" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d9e8ef"/><stop offset="1" stop-color="#6c8a9b"/></linearGradient><filter id="route-glow"><feGaussianBlur stdDeviation="7"/></filter></defs>
-            <circle cx="320" cy="275" r="220" fill="none" stroke="#ffffff" stroke-opacity=".09"/>
-            <circle cx="320" cy="275" r="174" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
-            <path d="M56 505 143 376 193 420 317 98 390 244 435 188 591 505Z" fill="url(#mountain-fill)"/>
-            <path d="M193 420 317 98 390 244 349 215 322 282 287 225Z" fill="url(#mountain-side)" opacity=".92"/>
-            <path d="M317 98 271 219 301 203 321 237 343 197 360 207Z" fill="#f3f8fa"/>
-            <path d="M317 98 390 244 349 215 343 197Z" fill="#b9d1de"/>
-            <path d="M143 376 56 505 193 420 242 505H591L435 188 390 244 360 355 317 295 274 397Z" fill="#12364d" opacity=".54"/>
-            <path class="expedition-route-halo" d="M262 504 C220 465 310 458 296 415 S235 379 284 340 S368 315 328 277 S276 244 318 208 S298 172 317 113" fill="none" stroke="#ff4c9c" stroke-width="16" stroke-linecap="round" filter="url(#route-glow)"/>
-            <path class="expedition-route-line" d="M262 504 C220 465 310 458 296 415 S235 379 284 340 S368 315 328 277 S276 244 318 208 S298 172 317 113" fill="none" stroke="#ff4c9c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-            <circle class="expedition-summit-flare" cx="317" cy="111" r="12" fill="#ff77b7"/>
-            <path d="M58 505H586" stroke="#b7cbd4" stroke-opacity=".3"/>
-          </svg>
-          <div class="expedition-mountain-label"><span>PREMIÈRE DESTINATION</span><strong>MONT-BLANC</strong><small>EUROPE · 4 807 M</small></div>
-        </div>
-      </section>
-      <section class="expedition-destinations" aria-label="Les deux sommets de l'expédition">
-        <div class="expedition-destinations-heading"><span>NOTRE ITINÉRAIRE</span><span>2 SOMMETS · 13 656 M À GRAVIR</span></div>
-        <ol class="expedition-peaks">
-          <li class="is-current"><a class="expedition-peak-link" href="${new URL('../index.html?suivi=1', import.meta.url).href}"><img class="expedition-peak-art" src="${siteAsset('mont-blanc-paysage.webp')}" alt="Paysage du Mont-Blanc" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">01 · EUROPE</span><strong>Mont-Blanc</strong><small>4 807 m</small><span class="expedition-current-tag">VOIR LE PARCOURS ↗</span></a></li>
-          <li hidden><img class="expedition-peak-art" src="${siteAsset('kilimandjaro.webp')}" alt="Paysage du Kilimandjaro" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">02 · AFRIQUE</span><strong>Kilimandjaro</strong><small>5 895 m</small></li>
-          <li hidden><img class="expedition-peak-art" src="${siteAsset('puncak-jaya.webp')}" alt="Paysage du Puncak Jaya" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">03 · OCÉANIE</span><strong>Puncak Jaya</strong><small>4 884 m</small></li>
-          <li hidden><img class="expedition-peak-art" src="${siteAsset('aconcagua.webp')}" alt="Paysage du Aconcagua" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">04 · AMÉRIQUES</span><strong>Aconcagua</strong><small>6 961 m</small></li>
-          <li><img class="expedition-peak-art" src="${siteAsset('everest.webp')}" alt="Paysage de l’Everest" loading="lazy" onerror="this.style.display='none'"><span class="expedition-peak-index">02 · ASIE</span><strong>Everest</strong><small>8 849 m</small></li>
-        </ol>
-      </section>
-      <footer class="expedition-footer"><img src="${siteAsset('logo-defi-mont-blanc.png')}" alt="Logo original Défi Mont Blanc" width="220"><span>ENSEMBLE, PLUS HAUT.</span><a href="/prof">Espace professeur</a></footer>
-    </div>`;
+    <a class="cover-link" href="/suivi">
+      ${challengeLogo({ cover: true })}
+      <span class="cover-cta">Entrer dans le défi</span>
+    </a>`;
 }
 
 function publicPage(demo = false) {
+  const mapBonuses = demo ? bonus : bonus.filter(item => item.published === true);
+  const approachPath = 'M 626 687 C 596 685 567 666 537 669 S 476 677 447 657 S 417 628 389 634 S 340 652 308 630 S 259 604 235 612 Q 215 616 204 597 Q 199.7 586.5 197.6 583';
+  const gouterPath = 'M197.6 583.0 L196.4 581.1 L192.7 579.0 L184.8 576.9 L125.4 568.7 L107.2 565.0 L99.5 562.5 L93.6 559.1 L90.8 555.7 L90.1 552.8 L93.1 546.8 L105.2 537.0 L115.7 524.7 L126.5 507.7 L146.3 472.6 L157.2 456.4 L163.2 451.5 L176.7 447.7 L184.1 444.4 L188.8 440.6 L191.7 435.6 L192.0 427.9 L188.4 410.1 L188.7 402.5 L193.3 394.0 L197.4 390.2 L206.0 384.8 L209.6 380.4 L212.6 371.0 L213.3 358.8 L211.3 340.7 L207.1 321.9 L201.2 302.4 L188.9 271.0 L188.3 267.4 L193.5 263.9 L209.4 259.5 L227.6 257.4 L273.4 255.2 L289.5 252.1 L300.9 247.0 L319.4 230.3 L334.3 218.7 L363.2 199.7 L420.9 165.1 L471.1 125.1 L478.2 121.5 L497.1 114.4 L502.3 110.9 L507.7 104.8 L517.7 89.9 L526.8 82.2 L529.2 78.8 L527.5 76.4 L505.0 60.0';
   main.innerHTML = `
     ${demo ? `<section class="demo-bar" aria-label="Réglage de la démonstration">
       <div class="wrap demo-inner">
@@ -114,13 +152,13 @@ function publicPage(demo = false) {
         </select></label>
         <button class="btn secondary" id="demo-next">Palier suivant</button>
       </div>
-    </section>` : ''}
+    </section>${expeditionDemoLinks('mont-blanc')}` : ''}
     <section class="hero">
       <div class="hero-inner">
         <div>
           <p class="overline">Défi collectif</p>
-          <h1 class="map-title"><img src="${siteAsset('logo-defi-mont-blanc.png')}" width="2172" height="724" alt="Défi Mont Blanc"></h1>
-          <p class="intro">À chaque voie réussie, l’AS Escalade Vauban gagne des mètres pour le Mont Blanc et le ZENOS Tour.</p>
+          <h1 class="map-title">${challengeLogo()}</h1>
+          <p class="intro">Au lycée Vauban, les élèves de l’AS Escalade additionnent les mètres de chaque voie réussie. Leur objectif collectif est d’atteindre les 4 807 m du Mont-Blanc, tout en contribuant au ZENOS Tour.</p>
           <div class="readout"><strong id="meters">–</strong><span> / 4 807 m</span></div>
           <div class="track" role="progressbar" aria-label="Progression du défi" aria-valuemin="0" aria-valuemax="4807"><div style="width:0%"></div></div>
           <div class="hero-meta" id="meta">Chargement de la progression…</div>
@@ -128,21 +166,36 @@ function publicPage(demo = false) {
         </div>
         <figure class="figure">
           <div class="photo">
-            <img src="${siteAsset('voie-du-gouter.webp')}" width="1500" height="1215" alt="Photo annotée de la voie du Goûter, de la cabane des Rognes au sommet du Mont Blanc.">
-            <svg viewBox="0 0 720 583" preserveAspectRatio="none" aria-hidden="true">
-              <path id="trail" class="route" d="M 178 577 L 141 569 L 104 563 L 88 552 L 105 529 L 125 507 L 143 476 L 154 456 L 177 448 L 192 437 L 193 420 L 188 403 L 195 390 L 210 381 L 212 366 L 211 341 L 208 319 L 202 297 L 194 278 L 188 268 L 211 260 L 244 256 L 273 255 L 299 244 L 320 223 L 349 202 L 379 186 L 410 172 L 432 157 L 458 136 L 477 122 L 499 112 L 512 94 L 530 78 L 520 69 L 505 60"/>
-              <circle id="pin" class="pin" cx="178" cy="577" r="6" hidden/>
-            </svg>
+            <div class="map-image">
+              <img src="/voie-du-gouter.webp" width="1500" height="1215" alt="Photo annotée de la voie du Goûter, de la cabane des Rognes au sommet du Mont Blanc.">
+              <div class="map-approach-extension" aria-hidden="true"></div>
+              <svg viewBox="0 0 720 713" preserveAspectRatio="none" aria-hidden="true">
+                <path class="route-guide" d="${approachPath}"/>
+                <path class="route-guide" d="${gouterPath}"/>
+                <path id="approach-trail" class="route" d="${approachPath}"/>
+                <path id="trail" class="route" d="${gouterPath}"/>
+                <circle id="pin" class="pin" cx="626" cy="687" r="6" hidden/>
+                ${summitFlag('summit-flag')}
+              </svg>
+              <div class="map-bonus-stops" id="mountain-bonus-stops"></div>
+              <span class="map-start-label">Départ Vauban</span>
+            </div>
+            <div class="map-approach">
+              <span>Approche jusqu’au Nid d’Aigle · relief illustré</span>
+              <p id="map-approach-count">– / ${whole(nidDAigle)} m</p>
+            </div>
           </div>
           <figcaption>
             <span class="pin-key" id="map-caption">Voie royale du Goûter · repères pour le défi</span><br>
             Photo de <a href="https://commons.wikimedia.org/wiki/File:Mont_Blanc_-_Go%C3%BBter_route.jpg">Christian / Camptocamp</a> (2012), adaptée pour le défi
             · <a href="https://creativecommons.org/licenses/by-sa/2.0/fr/">CC BY-SA 2.0 FR</a>
+            <span class="map-bonus-hint" hidden>Touchez un repère « + » pour ouvrir son bonus.</span>
           </figcaption>
         </figure>
       </div>
     </section>
-    <div class="wrap journey">
+    <div class="wrap journey public-journey">
+      <div class="expedition-transition" id="expedition-transition"></div>
       <section class="journey-card route-card" aria-labelledby="waypoints-heading">
         <div class="journey-heading"><h2 id="waypoints-heading">La voie royale</h2><span>Par le Goûter</span></div>
         <p class="hint route-intro">La voie normale du Goûter se situe dans le massif du Mont-Blanc, entre la France, l’Italie et la Suisse.</p>
@@ -154,139 +207,29 @@ function publicPage(demo = false) {
           </p>
         </details>
       </section>
-      <section class="journey-card bonus-section" aria-labelledby="bonus-heading">
-        <div class="journey-heading"><h2 id="bonus-heading">Bonus d’ascension</h2><span id="bonus-count">10 défis</span></div>
-        <p class="hint">Les bonus sont les défis pédagogiques conçus pour chaque palier de l’ascension. Ils se débloquent grâce aux mètres réellement enregistrés.</p>\n        <div id="bonus-feature" class="bonus-feature">
-          <p class="overline">Premier bonus</p><h3>500 m</h3><p class="bonus-feature-status" id="bonus-status"></p>
-        </div>
-        <details class="bonus-list"><summary>Tous les paliers</summary><div id="bonus-grid" class="bonus-grid"></div></details>
-      </section>
     </div>
-    <dialog id="bonus-dialog" aria-labelledby="bonus-title">
+    ${mapBonuses.length ? `<dialog id="bonus-dialog" aria-labelledby="bonus-title">
       <div class="hint" id="bonus-date"></div><h2 id="bonus-title"></h2>
-      <div id="bonus-quiz"></div>
-      <form method="dialog" class="bonus-exit"><button aria-label="Quitter le bonus">Quitter</button></form>
-    </dialog>`;
+      <form method="dialog" class="bonus-exit"><button aria-label="Quitter le bonus" autofocus>Quitter</button></form>
+      <div id="bonus-content"></div>
+    </dialog>
+    <dialog id="bonus-poster-dialog" aria-labelledby="bonus-poster-title">
+      <header class="bonus-poster-toolbar">
+        <h2 id="bonus-poster-title"></h2>
+        <form method="dialog"><button class="btn secondary" autofocus>Retour au bonus</button></form>
+      </header>
+      <img class="bonus-poster-large" alt="">
+    </dialog>` : ''}`;
   const trail = main.querySelector('#trail');
   const distance = trail.getTotalLength();
+  const approachTrail = main.querySelector('#approach-trail');
+  const approachDistance = approachTrail.getTotalLength();
+  approachTrail.style.strokeDasharray = approachDistance;
+  approachTrail.style.strokeDashoffset = approachDistance;
   trail.style.strokeDasharray = distance;
   trail.style.strokeDashoffset = distance;
-  const dialog = main.querySelector('#bonus-dialog');
-  const quiz = main.querySelector('#bonus-quiz');
-  function openBonus(item) {
-    const icon = item.icon ? item.icon + ' ' : '';
-    main.querySelector('#bonus-date').textContent = whole(item.at) + ' m · ' + item.kind;
-    main.querySelector('#bonus-title').textContent = icon + item.title;
-
-    const instruction = node('p', item.hint);
-    const choices = node('div', '', 'game-tiles');
-    function photo(key, alt) {
-      const img = document.createElement('img');
-      img.src = key === 'baudriers-ranges' ? siteAsset('materiel/baudriers-ranges.svg') : siteAsset('materiel/' + key + '.webp');
-      img.alt = alt;
-      img.className = 'equipment-photo';
-      return img;
-    }
-    function discover(label, message) {
-      const heading = node('h3', label, 'quiz-step');
-      heading.tabIndex = -1;
-      quiz.replaceChildren(heading, node('p', message));
-      if (item.fact) {
-        const fact = node('div', '', 'quiz-fact');
-        fact.append(node('strong', '📌 À retenir'), node('p', item.fact));
-        quiz.append(fact);
-      }
-      if (item.revealPhoto) {
-        const captions = { corde: 'Étiquette de la corde orange du lycée', mur: 'Le mur de Vauban pour ton défi en binôme' };
-        const figure = node('figure');
-        figure.append(photo(item.revealPhoto, captions[item.revealPhoto]), node('figcaption', captions[item.revealPhoto]));
-        quiz.append(figure);
-      }
-      if (item.wallGear) {
-        const storage = node('section', '', 'harness-storage');
-        storage.append(node('h3', 'Après la grimpe, place au rangement'));
-        const comparison = node('div', '', 'harness-comparison');
-        for (const [key, caption] of [
-          ['baudriers', 'Avant · Je crois que niveau rangement, on va pouvoir faire mieux !'],
-          ['baudriers-ranges', 'Rangement · Le crochet passe dans le pontet, repéré en bleu.']
-        ]) {
-          const figure = node('figure');
-          figure.append(photo(key, caption), node('figcaption', caption));
-          if (key === 'baudriers') {
-            const skull = node('span', '💀', 'harness-skull');
-            skull.setAttribute('aria-hidden', 'true');
-            figure.append(skull);
-          }
-          comparison.append(figure);
-        }
-        storage.append(comparison, node('p', 'À Vauban, suspends ton baudrier par le pontet d’assurage : c’est la boucle textile à l’avant, entre les deux points d’encordement.'));
-        quiz.append(storage);
-        quiz.append(node('h3', 'Sur le mur, que reconnais-tu ?'));
-        const gallery = node('div', '', 'game-tiles');
-        for (const [key, name, detail] of [
-          ['mousqueton', 'Mousqueton', 'Photo du lycée · Un connecteur métallique muni d’un doigt qui s’ouvre.'],
-          ['degaine', 'Dégaine', 'Photo du lycée · Deux mousquetons reliés par une sangle courte.'],
-          ['plaquette', 'Plaquette', 'Schéma · Une pièce métallique fixée à la paroi avec une ouverture pour un mousqueton.'],
-          ['relais', 'Relais', 'Schéma simplifié · En moulinette, la corde passe par le relais en haut de la voie. Sa forme varie selon le site.']
-        ]) {
-          const card = node('details');
-          const summary = node('summary', name);
-          summary.prepend(photo(key, ''));
-          card.append(summary, node('p', detail));
-          gallery.append(card);
-        }
-        quiz.append(gallery);
-      }
-      if (item.extra) quiz.append(node('p', item.extra));
-      if (item.gallery) {
-        const list = node('dl', '', 'quiz-dossier');
-        for (const [name, detail] of Object.entries(item.choices)) {
-          list.append(node('dt', name), node('dd', detail));
-        }
-        quiz.append(list);
-      }
-      const sources = item.choiceSources?.[label] ?? item.sources ?? (item.source ? [[item.label, item.source]] : []);
-      for (const [name, url] of sources) {
-        const link = node('a', name, 'quiz-source');
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        quiz.append(link);
-      }
-      const back = node('button', 'Revoir les choix', 'btn secondary');
-      back.onclick = () => { quiz.replaceChildren(instruction, choices); choices.firstChild.focus(); };
-      const done = node('button', 'Retour à l’ascension', 'btn primary');
-      done.onclick = () => dialog.close();
-      const actions = node('div', '', 'discovery-actions');
-      actions.append(back, done);
-      quiz.append(actions);
-      heading.focus();
-    }
-    for (const [label, message] of [...Object.entries(item.choices), ['Je ne sais pas', item.unknown]]) {
-      const button = node('button', label, 'quiz-option');
-      if (label === 'Je ne sais pas') button.classList.add('ghost');
-      const key = item.photos?.[Object.keys(item.choices).indexOf(label)];
-      if (key) button.prepend(photo(key, ''));
-      button.onclick = () => discover(label === 'Je ne sais pas' ? 'Découverte' : label, message);
-      choices.append(button);
-    }
-    quiz.replaceChildren(instruction, choices);
-    dialog.showModal();
-  }
-  const cards = bonus.map((item) => {
-    const button = node('button', '', 'bonus-card');
-    button.type = 'button';
-    button.append(node('small', item.at === goal ? 'Sommet · 4 807 m' : whole(item.at) + ' m'),
-      node('b', (item.icon ? item.icon + ' ' : '') + item.kind), node('span', 'À débloquer', 'state'));
-    button.dataset.open = false;
-    button.disabled = true;
-    button.addEventListener('click', () => openBonus(item));
-    main.querySelector('#bonus-grid').append(button);
-    return button;
-  });
-
   // Calibrate the progress line to the annotated places in the photo.
-  const calibration = [[2372, 178, 577], [3167, 192, 437], [3835, 188, 268],
+  const calibration = [[nidDAigle, 197.6, 583], [3167, 192, 437], [3835, 188, 268],
     [4304, 432, 157], [4362, 477, 122], [goal, 505, 60]].map(([altitude, x, y]) => {
     let nearest = 0;
     let shortest = Infinity;
@@ -298,11 +241,114 @@ function publicPage(demo = false) {
     return [altitude, altitude === goal ? distance : nearest];
   });
 
-  let highlighted = null;
+  function routeLengthAt(altitude) {
+    const index = calibration.findIndex(([at]) => at >= altitude);
+    if (index <= 0) return 0;
+    const [end, to] = calibration[index];
+    const [start, from] = calibration[index - 1];
+    return from + (to - from) * (altitude - start) / (end - start);
+  }
+
+  const dialog = main.querySelector('#bonus-dialog');
+  const bonusContent = main.querySelector('#bonus-content');
+  const posterDialog = main.querySelector('#bonus-poster-dialog');
+  function openBonus(item) {
+    main.querySelector('#bonus-date').textContent = whole(item.at) + ' m · ' + item.kind;
+    main.querySelector('#bonus-title').textContent = item.title;
+    const isPoster = Boolean(item.image?.poster);
+    dialog.classList.toggle('has-summit-gallery', Boolean(item.slides));
+    const story = node('p', item.body, isPoster || item.slides ? 'visually-hidden' : '');
+    bonusContent.replaceChildren(story);
+
+    if (item.image) {
+      const figure = node('figure', '', 'bonus-photo');
+      const img = document.createElement('img');
+      img.src = item.image.src;
+      img.alt = item.image.alt;
+      figure.append(img);
+      if (item.image.caption) figure.append(node('figcaption', item.image.caption));
+      if (isPoster) {
+        const enlarge = node('button', 'Voir l’affiche en grand', 'btn secondary bonus-poster-link');
+        enlarge.type = 'button';
+        enlarge.addEventListener('click', () => {
+          posterDialog.querySelector('#bonus-poster-title').textContent = item.title;
+          const largeImage = posterDialog.querySelector('.bonus-poster-large');
+          largeImage.src = img.src;
+          largeImage.alt = img.alt;
+          posterDialog.showModal();
+          posterDialog.scrollTop = 0;
+        });
+        figure.classList.add('bonus-poster');
+        figure.append(enlarge);
+      }
+      bonusContent.append(figure);
+    }
+    if (item.slides) bonusContent.append(createSummitGallery(item));
+    if (item.virtualTour) {
+      const tour = node('a', item.virtualTour.label, 'btn primary bonus-virtual-link');
+      tour.href = item.virtualTour.url;
+      tour.target = '_blank';
+      tour.rel = 'noopener noreferrer';
+      bonusContent.append(tour);
+    }
+    if (demo && item.at === goal && !item.slides) {
+      bonusContent.append(node('p', '4 807 m · Objectif atteint en simulation', 'bonus-totals'));
+    }
+    if (!isPoster) {
+      for (const source of item.sources ?? (item.source ? [item.source] : [])) {
+        const link = node('a', source.label, 'bonus-source');
+        link.href = source.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        bonusContent.append(link);
+      }
+    }
+    const actions = node('div', '', 'dialog-actions');
+    const done = node('button', item.map ? 'Voir sur la carte' : 'Fermer', 'btn primary');
+    done.type = 'button';
+    done.onclick = () => {
+      dialog.close();
+      if (item.map) {
+        const map = main.querySelector('.figure');
+        map.tabIndex = -1;
+        map.focus();
+      }
+    };
+    actions.append(done);
+    bonusContent.append(actions);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  const mapStops = mapBonuses.map(item => {
+    const button = node('button', '+', 'map-bonus-stop');
+    const label = 'Bonus à ' + whole(item.at) + ' m · ' + item.title;
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.hidden = true;
+    button.addEventListener('click', () => openBonus(item));
+    const point = item.at < nidDAigle
+      ? approachTrail.getPointAtLength(approachDistance * item.at / nidDAigle)
+      : trail.getPointAtLength(routeLengthAt(item.at));
+    const { width, height } = trail.ownerSVGElement.viewBox.baseVal;
+    button.style.left = (100 * point.x / width) + '%';
+    button.style.top = (100 * point.y / height) + '%';
+    main.querySelector('#mountain-bonus-stops').append(button);
+    return { at: item.at, button };
+  });
+
   function update(data) {
     const meters = Math.min(data.meters, goal);
     const reached = meters === goal;
-    main.querySelector('#meters').textContent = whole(data.meters);
+    main.querySelector('#meters').textContent = whole(meters);
+    const continuation = main.querySelector('#expedition-transition');
+    if (reached && !continuation.firstElementChild) {
+      const link = node('a', 'Continuer vers l’Everest', 'btn primary');
+      link.href = demo ? '/everest?demo=1' : '/everest';
+      continuation.append(link);
+    }
+    if (!reached) continuation.replaceChildren();
     const percentage = Math.floor(100 * meters / goal);
     const progress = main.querySelector('.track');
     progress.setAttribute('aria-valuenow', meters);
@@ -312,22 +358,28 @@ function publicPage(demo = false) {
     const status = reached ? 'Sommet atteint !' : whole(goal - meters) + ' m jusqu’au sommet';
     main.querySelector('#meta').replaceChildren(node('strong', status), node('span', demo ? 'Progression simulée' : routes + ' · ' + sessions));
     const pin = main.querySelector('#pin');
+    const approachMeters = Math.min(meters, nidDAigle);
+    const approachLength = approachDistance * approachMeters / nidDAigle;
+    approachTrail.style.strokeDashoffset = approachDistance - approachLength;
+    const approachLabel = approachMeters === nidDAigle
+      ? 'Nid d’Aigle atteint · ' + whole(nidDAigle) + ' m'
+      : whole(approachMeters) + ' / ' + whole(nidDAigle) + ' m';
+    main.querySelector('#map-approach-count').textContent = approachLabel;
+
     const caption = main.querySelector('#map-caption');
-    if (reached) caption.textContent = 'L’AS Escalade Vauban a atteint le sommet du Mont Blanc.';
-    else caption.textContent = 'Voie royale du Goûter · ' + (meters < 2372 ? whole(2372 - meters) + ' m jusqu’au Nid d’Aigle' : 'progression de l’AS Escalade Vauban');
-    pin.toggleAttribute('hidden', meters < 2372);
-    if (meters >= 2372) {
-      const i = calibration.findIndex(([altitude]) => altitude >= meters);
-      const [end, to] = calibration[i];
-      const [start, from] = calibration[Math.max(0, i - 1)];
-      const length = i === 0 ? 0 : from + (to - from) * (meters - start) / (end - start);
-      const point = trail.getPointAtLength(length);
-      pin.setAttribute('cx', point.x);
-      pin.setAttribute('cy', point.y);
-      trail.style.strokeDashoffset = distance - length;
-    } else {
-      trail.style.strokeDashoffset = distance;
-    }
+    if (reached) caption.textContent = 'Le drapeau de l’AS Vauban est planté au sommet du Mont Blanc.';
+    else caption.textContent = 'Voie royale du Goûter · ' + (meters < nidDAigle ? whole(nidDAigle - meters) + ' m jusqu’au Nid d’Aigle' : 'progression de l’AS Escalade Vauban');
+    pin.toggleAttribute('hidden', reached);
+    main.querySelector('#summit-flag').toggleAttribute('hidden', !reached);
+    const length = meters < nidDAigle ? 0 : routeLengthAt(meters);
+    const point = meters < nidDAigle
+      ? approachTrail.getPointAtLength(approachLength)
+      : trail.getPointAtLength(length);
+    pin.setAttribute('cx', point.x);
+    pin.setAttribute('cy', point.y);
+    trail.style.strokeDashoffset = distance - length;
+    for (const { at, button } of mapStops) button.hidden = meters < at;
+    main.querySelector('.map-bonus-hint').hidden = !mapStops.some(stop => meters >= stop.at);
     const steps = [...main.querySelectorAll('.waypoints li')];
     const nextStep = steps.findLast((step) => Number(step.dataset.at) > meters);
     steps.forEach((step) => {
@@ -335,40 +387,10 @@ function publicPage(demo = false) {
       if (step === nextStep) step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
     });
-    cards.forEach((card, i) => {
-      const open = meters >= bonus[i].at;
-      card.disabled = !open;
-      card.dataset.open = open;
-      card.querySelector('b').textContent = (bonus[i].icon ? bonus[i].icon + ' ' : '') + (open ? bonus[i].title : bonus[i].kind);
-      card.querySelector('.state').textContent = open ? 'Relever le défi' : 'À débloquer';
-    });
-    const opened = bonus.filter(item => item.at <= meters).length;
-    const next = bonus[opened];
-    const latest = bonus[opened - 1];
-    main.querySelector('#bonus-count').textContent = opened + ' / ' + bonus.length + ' défis débloqués';
-    const feature = main.querySelector('#bonus-feature');
-    if (latest !== highlighted) {
-      const eyebrow = node('p', latest ? whole(latest.at) + ' m · ' + latest.kind : 'Premier bonus', 'overline');
-      const title = node('h3', latest ? (latest.icon ? latest.icon + ' ' : '') + latest.title : whole(next.at) + ' m');
-      const status = node('p', '', 'bonus-feature-status');
-      status.id = 'bonus-status';
-      feature.replaceChildren(eyebrow, title, status);
-      if (latest) {
-        const read = node('button', 'Relever le défi', 'btn primary');
-        read.type = 'button';
-        read.addEventListener('click', () => openBonus(latest));
-        feature.append(read);
-      }
-    }
-    main.querySelector('#bonus-status').textContent = next
-      ? 'Encore ' + whole(next.at - meters) + ' m pour débloquer le prochain défi.'
-      : 'Tous les défis sont disponibles.';
-    highlighted = latest;
   }
   if (demo) {
     const select = main.querySelector('#demo-altitude');
     const button = main.querySelector('#demo-next');
-    main.querySelector('.bonus-list').open = true;
     function simulate() {
       const meters = Number(select.value);
       button.disabled = meters === goal;
@@ -386,10 +408,7 @@ function publicPage(demo = false) {
       hasProgress = true;
       notice(main.querySelector('#public-notice'), '');
     } catch (error) {
-      if (!hasProgress) {
-        update({ meters: 0, routes: 0, sessions: 0 });
-        main.querySelector('#meta').textContent = 'Départ Vauban · 0 m — aperçu uniquement, compteur partagé non connecté';
-      }
+      if (!hasProgress) main.querySelector('#meta').textContent = 'Progression momentanément indisponible';
       notice(main.querySelector('#public-notice'), hasProgress ? 'Actualisation momentanément indisponible.' : error.message, true);
     }
   }
@@ -404,7 +423,7 @@ function counterPage() {
   main.innerHTML = `
     <div class="app-shell ${ipad ? 'ipad-counter' : ''}">
       <div class="counter-top">
-        <img class="counter-logo" src="${siteAsset('logo-defi-mont-blanc.png')}" width="2172" height="724" alt="Défi Mont Blanc">
+        ${challengeLogo({ counter: true })}
         <button class="btn counter-fullscreen" type="button" id="toggle-fullscreen" aria-pressed="false">Plein écran</button>
       </div>
       <h1>Compteur de voies</h1>
@@ -845,15 +864,28 @@ function teacherPage() {
   entrySession.addEventListener('change', refresh);
 }
 
+const page = location.pathname.replace(/\/$/, '');
+if (['/mont-blanc', '/suivi', '/demo'].includes(page)) {
+  document.title = 'Défi Mont Blanc · AS Escalade Vauban';
+  document.querySelector('#footer-challenge').textContent = 'Défi Mont Blanc';
+}
 const params = new URLSearchParams(location.search);
-const page = params.has('demo') ? '/demo' : params.has('suivi') ? '/suivi' : location.pathname.replace(/\/$/, '');
-document.querySelector('#back').hidden = page !== '/suivi' && page !== '/demo';
-if (page === '/suivi' || page === '/demo') {
-  document.querySelector('.mast').hidden = false;
-  document.querySelector('.footer').hidden = false;
+const expeditionStage = stages.slice(1).find(stage => page === '/sommet/' + stage.id);
+document.querySelector('#back').hidden = !page;
+if (page === '/expedition' || expeditionStage) {
+  const back = document.querySelector('#back');
+  back.href = '/expedition';
+  back.textContent = 'Les deux sommets';
 }
 if (page === '/compteur') counterPage();
 else if (page === '/prof') teacherPage();
 else if (page === '/demo') publicPage(true);
 else if (page === '/suivi') publicPage();
-else coverPage();
+else if (page === '/mont-blanc') coverPage();
+else {
+  document.title = 'Défi Escalade · Du Mont-Blanc à l’Everest';
+  if (page === '/everest') everestCover(main, params);
+  else if (page === '/expedition') expeditionOverview(main, api, params);
+  else if (expeditionStage) expeditionPeak(main, api, expeditionStage, params, createSummitGallery);
+  else expeditionCover(main, api, challengeLogo);
+}

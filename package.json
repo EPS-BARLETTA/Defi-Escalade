@@ -1,10 +1,14 @@
 {
-  "name": "defi-escalade-cinq-continents",
+  "name": "defi-escalade-vauban",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test scripts/check.mjs",
-    "dev": "node scripts/preview.mjs"
+    "dev": "node scripts/preview.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
   }
 }

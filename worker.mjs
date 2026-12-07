@@ -146,9 +146,26 @@ async function counter(request, db, path) {
   return json({ removed: true, totals: await sessionTotals(db, body.code) });
 }
 
+// Crée les tables au premier appel si la base est neuve : aucune migration manuelle à lancer.
+const schema = [
+  'CREATE TABLE IF NOT EXISTS sessions (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, height INTEGER NOT NULL CHECK (height BETWEEN 1 AND 40), opened_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, closed_at TEXT)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS single_open_session ON sessions ((1)) WHERE closed_at IS NULL',
+  'CREATE TABLE IF NOT EXISTS climbs (id TEXT PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id), height INTEGER NOT NULL CHECK (height BETWEEN 1 AND 40), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)',
+  'CREATE INDEX IF NOT EXISTS climbs_by_session ON climbs(session_id)',
+];
+const schemaReady = new WeakMap();
+function ensureSchema(db) {
+  if (!schemaReady.has(db)) {
+    schemaReady.set(db, (async () => { for (const sql of schema) await db.prepare(sql).run(); })()
+      .catch(exception => { schemaReady.delete(db); throw exception; }));
+  }
+  return schemaReady.get(db);
+}
+
 export async function api(request, env, path) {
   const db = env.DB;
   if (!db) return error('Le compteur partagé est temporairement indisponible.', 503);
+  await ensureSchema(db);
   if (request.method === 'GET' && path === '/api/progress') return json(await totals(db));
   if (path === '/api/teacher' || path.startsWith('/api/teacher/')) return teacher(request, db, path, env.TEACHER_KEY);
   if (request.method === 'POST' && ['/api/join', '/api/climb', '/api/undo'].includes(path)) return counter(request, db, path);
