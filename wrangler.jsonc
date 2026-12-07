@@ -1,0 +1,21 @@
+// Déploiement Cloudflare (Workers + D1), sans jeton ni secret dans GitHub.
+// Cloudflare lit ce dépôt, lance « npm run build » puis « npx wrangler deploy ».
+// La base D1 est créée automatiquement au premier déploiement (pas d'identifiant à copier).
+// Le code prof se règle dans Cloudflare : Worker > Settings > Variables and Secrets > TEACHER_KEY (type Secret).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "defi-escalade",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "dist/site",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "defi-escalade-db", "migrations_dir": "drizzle" }
+  ],
+  "observability": { "enabled": true }
+}

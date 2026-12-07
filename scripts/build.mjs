@@ -1,31 +1,35 @@
-import { readdir, mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+// Prépare le déploiement Cloudflare :
+// - dist/site : pages, scripts, styles et images servis comme fichiers statiques ;
+// - dist/server/index.js : le Worker (API du compteur + routes des pages).
+import { stages } from '../public/peaks.js';
+import { cp, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 
-const assets = {
-  '/': ['index.html', 'text/html; charset=utf-8'],
-  '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
-  '/bonus.js': ['bonus.js', 'text/javascript; charset=utf-8'],
-  '/style.css': ['style.css', 'text/css; charset=utf-8'],
-  '/voie-du-gouter.webp': ['voie-du-gouter.webp', 'image/webp'],
-  '/patchwork-escalade.webp': ['patchwork-escalade.webp', 'image/webp'],
-  '/logo-defi-mont-blanc.png': ['logo-defi-mont-blanc.png', 'image/png'],
-  '/logo-as-vauban.png': ['logo-as-vauban.png', 'image/png'],
-};
-for (const file of await readdir('public/materiel')) {
-  assets['/materiel/' + file] = ['materiel/' + file, (file.endsWith('.svg') ? 'image/svg+xml' : 'image/webp')];
-}
-const embedded = Object.fromEntries(await Promise.all(Object.entries(assets).map(async ([path, [file, type]]) =>
-  [path, { type, data: (await readFile('public/' + file)).toString('base64') }],
-)));
+await rm('dist', { recursive: true, force: true });
+await mkdir('dist/server', { recursive: true });
+await cp('public', 'dist/site', { recursive: true });
+// La page charge style-trace.css : même feuille que style.css.
+await copyFile('public/style.css', 'dist/site/style-trace.css');
+
+const activeSummitPaths = stages.slice(1).map(stage => '/sommet/' + stage.id);
 const apiWorker = await readFile('worker.mjs', 'utf8');
-const entrypoint = apiWorker + '\nconst assets = ' + JSON.stringify(embedded) + ';\n' + String.raw`
+const entrypoint = apiWorker + '\nconst activeSummitPaths = ' + JSON.stringify(activeSummitPaths) + ';\n' + String.raw`
 const security = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
 };
+const pages = ['/', '/mont-blanc', '/suivi', '/demo', '/prof', '/compteur', '/expedition', '/everest', ...activeSummitPaths];
+
+function withHeaders(response, extra = {}) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries({ ...security, ...extra })) headers.set(name, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
-    const path = new URL(request.url).pathname.replace(/\/$/, '') || '/';
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/$/, '') || '/';
     if (path.startsWith('/api/')) {
       try { return await api(request, env, path); }
       catch (exception) {
@@ -33,15 +37,22 @@ export default {
         return error('Le compteur partagé est temporairement indisponible.', 503);
       }
     }
-    const page = ['/', '/suivi', '/demo', '/prof', '/compteur'].includes(path);
-    const asset = assets[page ? '/' : path];
-    if (!asset || !['GET', 'HEAD'].includes(request.method)) return new Response('Page introuvable', { status: 404, headers: security });
-    const body = request.method === 'HEAD' ? null : Uint8Array.from(atob(asset.data), char => char.charCodeAt(0));
-    return new Response(body, { headers: { ...security, 'Content-Type': asset.type, 'Cache-Control': page ? 'no-cache' : 'public, max-age=3600', ...(['/prof', '/compteur', '/demo'].includes(path) ? {'X-Robots-Tag': 'noindex'} : {}) } });
+    if (!['GET', 'HEAD'].includes(request.method)) return new Response('Page introuvable', { status: 404, headers: security });
+    if (path.startsWith('/sommet/') && !activeSummitPaths.includes(path)) {
+      const location = url.searchParams.get('demo') === '1' ? '/expedition?demo=1' : '/expedition';
+      return new Response(null, { status: 302, headers: { ...security, Location: location } });
+    }
+    if (pages.includes(path)) {
+      const page = await env.ASSETS.fetch(new Request(new URL('/', url), { method: request.method }));
+      return withHeaders(page, {
+        'Cache-Control': 'no-cache',
+        ...(['/prof', '/compteur', '/demo'].includes(path) ? { 'X-Robots-Tag': 'noindex' } : {}),
+      });
+    }
+    if (path === '/index.html') return new Response('Page introuvable', { status: 404, headers: security });
+    const asset = await env.ASSETS.fetch(request);
+    return withHeaders(asset, asset.ok ? { 'Cache-Control': 'public, max-age=3600' } : {});
   },
 };
 `;
-await mkdir('dist/server', { recursive: true });
-await mkdir('dist/.openai', { recursive: true });
 await writeFile('dist/server/index.js', entrypoint);
-await copyFile('.openai/hosting.json', 'dist/.openai/hosting.json');

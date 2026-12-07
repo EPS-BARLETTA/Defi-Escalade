@@ -1,10 +1,28 @@
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
 import { localDb } from './local-db.mjs';
 
 execFileSync(process.execPath, ['scripts/build.mjs']);
 const { default: worker } = await import('../dist/server/index.js');
-const env = { DB: localDb(), TEACHER_KEY: 'test-local' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json' };
+// Imite le service de fichiers statiques de Cloudflare (dossier dist/site).
+const ASSETS = {
+  async fetch(request) {
+    let path = decodeURIComponent(new URL(request.url).pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    const file = normalize(join('dist/site', path));
+    if (!file.startsWith(normalize('dist/site'))) return new Response('Page introuvable', { status: 404 });
+    try {
+      const body = await readFile(file);
+      return new Response(request.method === 'HEAD' ? null : body, { headers: { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' } });
+    } catch {
+      return new Response('Page introuvable', { status: 404 });
+    }
+  },
+};
+const env = { DB: localDb(), TEACHER_KEY: process.env.TEACHER_KEY || '', ASSETS };
 const portArgument = process.argv.indexOf('--port');
 const port = Number(portArgument > 0 ? process.argv[portArgument + 1] : process.env.PORT || 3000);
 createServer(async (incoming, outgoing) => {
