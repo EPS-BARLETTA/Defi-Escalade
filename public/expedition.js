@@ -254,7 +254,7 @@ export function expeditionOverview(main, api, params) {
     <section class="wrap expedition-overview">
       <div class="expedition-page-heading">
         <h1>Du Mont-Blanc à l’Everest</h1>
-        <a class="btn secondary" href="${simulated ? '/expedition' : '/expedition?demo=1'}">${simulated ? 'Suivi réel' : 'Mode démo'}</a>
+        ${simulated ? '<a class="btn secondary" href="/expedition">Suivi réel</a>' : ''}
       </div>
       <p class="expedition-summary" id="expedition-summary"></p>
       <ol class="expedition-peaks expedition-overview-peaks" id="expedition-stages"></ol>

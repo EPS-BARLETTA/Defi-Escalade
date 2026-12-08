@@ -1,5 +1,5 @@
 import { bonus } from './bonus.js?v=26';
-import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=29';
+import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=30';
 import { stages } from './peaks.js?v=3';
 
 const goal = 4807;
@@ -768,6 +768,7 @@ function teacherPage() {
       activeSession = sessions.find((session) => !session.closed_at);
       loginPanel.hidden = true;
       controls.hidden = false;
+      try { sessionStorage.setItem('defi-prof', '1'); } catch { /* navigation privée */ }
       const now = new Date();
       const today = day.format(now);
       const shownDate = activeSession ? asDate(activeSession.opened_at) : now;
@@ -892,6 +893,13 @@ function teacherPage() {
 }
 
 const page = location.pathname.replace(/\/$/, '');
+// Le mode démo n'est proposé qu'aux professeurs connectés (bouton « Tester les bonus »).
+{
+  const wantsDemo = location.pathname.replace(/\/$/, '') === '/demo' || new URLSearchParams(location.search).get('demo') === '1';
+  let prof = false;
+  try { prof = sessionStorage.getItem('defi-prof') === '1'; } catch { /* navigation privée */ }
+  if (wantsDemo && !prof) location.replace(location.pathname.replace(/\/$/, '') === '/demo' ? '/suivi' : location.pathname);
+}
 if (['/mont-blanc', '/suivi', '/demo'].includes(page)) {
   document.title = 'Défi Mont Blanc · AS Escalade Vauban';
   document.querySelector('#footer-challenge').textContent = 'Défi Mont Blanc';
