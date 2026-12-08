@@ -296,3 +296,29 @@
 
 .expedition-arrival .expedition-landmark-name { pointer-events:auto; }
 .expedition-arrival .expedition-landmark-dot { width:23px; height:23px; }
+
+/* Défi engagé : halo lumineux qui fait le tour de la carte + jauge en % */
+@property --halo-angle { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+.expedition-peaks li.stage-live { border-color:#ff4c9c55; box-shadow:0 0 22px #ff4c9c40; animation:stage-breathe 3.2s ease-in-out infinite; }
+.expedition-peaks li.stage-live::before {
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit; padding:2px;
+  background:conic-gradient(from var(--halo-angle), transparent 0deg, transparent 230deg, #ff4c9c 300deg, #ffd1e6 345deg, #ffffff 355deg, transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation:stage-halo 3.2s linear infinite;
+}
+@keyframes stage-halo { to { --halo-angle:360deg; } }
+@keyframes stage-breathe { 50% { box-shadow:0 0 34px #ff4c9c70; } }
+.stage-live-dot { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:#ff4c9c; box-shadow:0 0 0 0 #ff4c9caa; vertical-align:1px; animation:stage-dot 1.6s ease-out infinite; }
+@keyframes stage-dot { 70% { box-shadow:0 0 0 8px #ff4c9c00; } 100% { box-shadow:0 0 0 0 #ff4c9c00; } }
+.stage-gauge { display:block; margin-top:2px; }
+.stage-gauge-track { position:relative; display:block; height:9px; border-radius:99px; background:#ffffff1f; overflow:hidden; }
+.stage-gauge-fill { position:relative; display:block; height:100%; min-width:9px; border-radius:inherit; background:linear-gradient(90deg,#ff4c9c,#ff9ccc); overflow:hidden; transition:width 1.2s ease; }
+.stage-gauge-fill::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,#ffffffb0,transparent); transform:translateX(-100%); animation:stage-shine 2.4s ease-in-out infinite; }
+@keyframes stage-shine { to { transform:translateX(100%); } }
+.stage-gauge-text { display:block; margin-top:7px; font-size:.78rem; color:#d6e5ec; }
+.stage-gauge-text strong { color:#fff; font-size:1.05rem; }
+@media (prefers-reduced-motion:reduce) {
+  .expedition-peaks li.stage-live, .expedition-peaks li.stage-live::before, .stage-live-dot, .stage-gauge-fill::after { animation:none; }
+}
+.expedition-peak-link .stage-gauge-text strong { display:inline; }

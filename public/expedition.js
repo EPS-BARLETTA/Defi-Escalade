@@ -138,12 +138,18 @@ function stageCard(stage, meters, simulated, compact = false) {
   const locked = meters < stage.start;
   const value = stageProgress(stage, meters);
   const status = completed ? 'Sommet atteint' : locked ? 'À débloquer' : 'En cours';
-  const details = `${peakInfo(stage)}<span class="stage-status">${status}</span>
+  const live = compact && !simulated && !completed && !locked && meters > stage.start;
+  const percent = live ? Math.max(1, Math.floor(value / stage.goal * 100)) : 0;
+  const gauge = live ? `<span class="stage-gauge" role="progressbar" aria-label="Progression vers ${stage.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+      <span class="stage-gauge-track"><span class="stage-gauge-fill" style="width:${percent}%"></span></span>
+      <span class="stage-gauge-text"><strong>${percent} %</strong> · ${whole(value)} m</span>
+    </span>` : '';
+  const details = `${peakInfo(stage)}<span class="stage-status">${live ? '<span class="stage-live-dot" aria-hidden="true"></span>Ascension en cours' : status}</span>${gauge}
     ${compact ? '' : `<progress value="${value}" max="${stage.goal}" aria-label="Progression vers ${stage.name}"></progress>
     <small>${whole(value)} / ${whole(stage.goal)} m</small>`}`;
   if (locked && !simulated) return `<li class="stage-locked">${details}</li>`;
   if (locked) return `<li class="stage-preview"><a class="expedition-peak-link" href="${stageUrl(stage, true, stage.start)}">${details}<span class="stage-status">Tester le sommet</span></a></li>`;
-  return `<li class="${completed ? 'stage-completed' : 'stage-active'}"><a class="expedition-peak-link" href="${stageUrl(stage, simulated, meters)}">${details}</a></li>`;
+  return `<li class="${completed ? 'stage-completed' : 'stage-active'}${live ? ' stage-live' : ''}"><a class="expedition-peak-link" href="${stageUrl(stage, simulated, meters)}">${details}</a></li>`;
 }
 
 const everestHistory = {

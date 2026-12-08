@@ -1,5 +1,5 @@
 import { bonus } from './bonus.js?v=26';
-import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=30';
+import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=31';
 import { stages } from './peaks.js?v=3';
 
 const goal = 4807;
