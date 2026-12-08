@@ -8,13 +8,14 @@ if (location.pathname === '/' && !new URLSearchParams(location.search).has('demo
   tracker.dataset.goatcounter = site + '/count';
   document.head.append(tracker);
 
-  fetch(site + '/counter/TOTAL.json?nocache=' + Date.now(), { cache: 'no-store' })
+  fetch(site + '/counter/' + encodeURIComponent('/') + '.json?nocache=' + Date.now(), { cache: 'no-store' })
     .then(response => response.ok ? response.json() : null)
     .then(data => {
-      if (!data || !data.count) return;
+      const total = data ? parseInt(String(data.count).replace(/\D/g, ''), 10) || 0 : 0;
+      if (!total) return;
       const counter = document.createElement('div');
       counter.className = 'visit-counter';
-      counter.textContent = data.count + ' visiteurs';
+      counter.textContent = total.toLocaleString('fr-FR') + ' visiteurs';
       document.body.append(counter);
     })
     .catch(() => {});
