@@ -478,3 +478,4 @@ a.btn { display:inline-flex; align-items:center; text-decoration:none; }
 #bonus-dialog .bonus-virtual-link ~ .bonus-source { margin-right:12px; font-size:.85rem; }
 
 .counter-logo--everest { width: auto; display: inline-flex; padding: 8px 14px; }
+.danger-zone{border-color:#e3b3ad;background:#fff8f7}.btn.danger{background:#a33a30;color:#fff}

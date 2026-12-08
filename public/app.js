@@ -670,6 +670,14 @@ function teacherPage() {
             <details><summary>Détail des dernières voies</summary><ul class="records" id="entries"></ul></details>
           </div>
         </section>
+        <section class="panel danger-zone">
+          <h2>Réinitialiser le défi</h2>
+          <p class="hint">Remet le compteur à 0 m. Toutes les séances et toutes les voies sont effacées définitivement.</p>
+          <form id="reset-challenge" class="form-row">
+            <label>Code de réinitialisation <input type="password" name="confirm" inputmode="numeric" autocomplete="off" maxlength="12" required></label>
+            <button class="btn danger">Réinitialiser le défi</button>
+          </form>
+        </section>
       </div>
       <p id="teacher-feedback" class="notice" role="status" aria-live="polite"></p>
       <dialog id="session-settings" aria-labelledby="session-settings-title">
@@ -874,6 +882,13 @@ function teacherPage() {
     mutate('teacher/height', { id: selectedSession.id, height, retroactive }, 'Hauteur corrigée.');
   });
   entrySession.addEventListener('change', refresh);
+  const resetForm = main.querySelector('#reset-challenge');
+  resetForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const code = resetForm.elements.confirm.value.trim();
+    if (!confirm('Effacer toutes les séances et remettre le défi à 0 m ? Cette action est définitive.')) return;
+    if (await mutate('teacher/reset', { confirm: code }, 'Défi réinitialisé : le compteur est revenu à 0 m.')) resetForm.reset();
+  });
 }
 
 const page = location.pathname.replace(/\/$/, '');

@@ -7,6 +7,14 @@ const defaultHeight = 9;
 const validHeight = (value) => Number.isInteger(value) && value >= 1 && value <= 40;
 const validId = (value) => Number.isSafeInteger(value) && value > 0;
 
+async function sameText(candidate, expected) {
+  const digest = async (value) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+  const [a, b] = await Promise.all([digest(candidate), digest(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
 async function authorized(request, secret) {
   if (!secret) return false;
   let candidate = request.headers.get('X-Teacher-Key') ?? '';
@@ -79,7 +87,7 @@ async function correctCount(db, { id, routes, expected }) {
     ? json({ routes }) : error('Le compteur a changé. Actualise avant de corriger.', 409);
 }
 
-async function teacher(request, db, path, secret) {
+async function teacher(request, db, path, secret, resetCode) {
   if (!secret) return error('Code professeur non configuré sur le serveur (secret TEACHER_KEY absent).', 503);
   if (!await authorized(request, secret)) return error('Code professeur incorrect.', 401);
   if (request.method === 'GET' && path === '/api/teacher') {
@@ -116,6 +124,14 @@ async function teacher(request, db, path, secret) {
     if (!Number.isSafeInteger(body.id)) return error('Séance invalide.');
     await db.prepare('UPDATE sessions SET closed_at=CURRENT_TIMESTAMP WHERE id=? AND closed_at IS NULL').bind(body.id).run();
     return json({ closed: true });
+  }
+  if (path === '/api/teacher/reset') {
+    // Double verrou : code professeur + code de réinitialisation.
+    if (typeof body.confirm !== 'string' || !await sameText(body.confirm.trim(), resetCode)) {
+      return error('Code de réinitialisation incorrect. Rien n’a été effacé.', 403);
+    }
+    await db.batch([db.prepare('DELETE FROM climbs'), db.prepare('DELETE FROM sessions')]);
+    return json({ reset: true });
   }
   if (path === '/api/teacher/remove') {
     if (typeof body.id !== 'string' || !uuid.test(body.id)) return error('Voie invalide.');
@@ -168,7 +184,7 @@ export async function api(request, env, path) {
   if (!db) return error('Le compteur partagé est temporairement indisponible.', 503);
   await ensureSchema(db);
   if (request.method === 'GET' && path === '/api/progress') return json(await totals(db));
-  if (path === '/api/teacher' || path.startsWith('/api/teacher/')) return teacher(request, db, path, env.TEACHER_KEY);
+  if (path === '/api/teacher' || path.startsWith('/api/teacher/')) return teacher(request, db, path, env.TEACHER_KEY, String(env.RESET_CODE || '3946'));
   if (request.method === 'POST' && ['/api/join', '/api/climb', '/api/undo'].includes(path)) return counter(request, db, path);
   return error('Page introuvable.', 404);
 }
