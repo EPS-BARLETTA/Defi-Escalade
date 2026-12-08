@@ -8,7 +8,7 @@ if (location.pathname === '/' && !new URLSearchParams(location.search).has('demo
   tracker.dataset.goatcounter = site + '/count';
   document.head.append(tracker);
 
-  fetch(site + '/counter/TOTAL.json')
+  fetch(site + '/counter/TOTAL.json?nocache=' + Date.now(), { cache: 'no-store' })
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       if (!data || !data.count) return;
