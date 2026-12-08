@@ -299,13 +299,13 @@
 
 /* Défi engagé : halo lumineux qui fait le tour de la carte + jauge en % */
 @property --halo-angle { syntax:'<angle>'; inherits:false; initial-value:0deg; }
-.expedition-peaks li.stage-live { border-color:#ff4c9c55; box-shadow:0 0 22px #ff4c9c40; animation:stage-breathe 3.2s ease-in-out infinite; }
+.expedition-peaks li.stage-live { border-color:#ff4c9c55; box-shadow:0 0 22px #ff4c9c40; animation:stage-breathe 8s ease-in-out infinite; }
 .expedition-peaks li.stage-live::before {
   content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit; padding:2px;
   background:conic-gradient(from var(--halo-angle), transparent 0deg, transparent 230deg, #ff4c9c 300deg, #ffd1e6 345deg, #ffffff 355deg, transparent 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation:stage-halo 3.2s linear infinite;
+  animation:stage-halo 8s linear infinite;
 }
 @keyframes stage-halo { to { --halo-angle:360deg; } }
 @keyframes stage-breathe { 50% { box-shadow:0 0 34px #ff4c9c70; } }
