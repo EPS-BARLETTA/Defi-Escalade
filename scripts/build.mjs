@@ -14,7 +14,7 @@ const activeSummitPaths = stages.slice(1).map(stage => '/sommet/' + stage.id);
 const apiWorker = await readFile('worker.mjs', 'utf8');
 const entrypoint = apiWorker + '\nconst activeSummitPaths = ' + JSON.stringify(activeSummitPaths) + ';\n' + String.raw`
 const security = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://defi-escalade-vauban.goatcounter.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://defi-escalade-vauban.goatcounter.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
 };

@@ -479,3 +479,6 @@ a.btn { display:inline-flex; align-items:center; text-decoration:none; }
 
 .counter-logo--everest { width: auto; display: inline-flex; padding: 8px 14px; }
 .danger-zone{border-color:#e3b3ad;background:#fff8f7}.btn.danger{background:#a33a30;color:#fff}
+
+/* Compteur de visites discret (page de garde) */
+.visit-counter { position:fixed; right:12px; bottom:8px; font-size:.75rem; color:#6b7f8c; opacity:.6; pointer-events:none; z-index:5; }
