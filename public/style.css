@@ -482,3 +482,49 @@ a.btn { display:inline-flex; align-items:center; text-decoration:none; }
 
 /* Compteur de visites discret (page de garde) */
 .visit-counter { position:fixed; right:12px; bottom:8px; font-size:.75rem; color:#6b7f8c; opacity:.6; pointer-events:none; z-index:5; }
+
+/* Étapes de la voie posées sur la photo du Mont-Blanc */
+.map-waypoints { position:absolute; inset:0; pointer-events:none; }
+.map-waypoint {
+  position:absolute;
+  width:12px;
+  height:12px;
+  transform:translate(-50%,-50%);
+  border:2px solid white;
+  border-radius:50%;
+  background:#162e3e;
+  box-shadow:0 1px 4px #0008;
+}
+.map-waypoint[data-done="true"] { background:#c8f68a; border-color:#14283a; }
+.map-waypoint-name {
+  position:absolute;
+  top:calc(50% + 20px);
+  right:calc(50% - 2px);
+  white-space:nowrap;
+  padding:.2rem .4rem;
+  border-radius:.3rem;
+  background:#0c2434;
+  color:white;
+  box-shadow:0 1px 5px #07172550;
+  font-size:clamp(.65rem,1.3vw,.82rem);
+  font-weight:700;
+}
+@media (max-width:560px) {
+  .map-waypoint-name { white-space:normal; width:max-content; max-width:72px; line-height:1.15; text-align:right; }
+}
+.map-news { margin-top:10px; color:#e4f0f5; font-size:.9rem; }
+.map-news summary { cursor:pointer; font-weight:700; }
+.map-news-tag {
+  display:inline-block;
+  margin-right:.35rem;
+  padding:.1rem .45rem;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--dark);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.map-news p { margin:.5rem 0 0; line-height:1.55; }
+.map-news a { color:inherit; text-underline-offset:3px; }
+.public-journey:has(.expedition-transition:empty) { display:none; }

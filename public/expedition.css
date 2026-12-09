@@ -322,3 +322,32 @@
   .expedition-peaks li.stage-live, .expedition-peaks li.stage-live::before, .stage-live-dot, .stage-gauge-fill::after { animation:none; }
 }
 .expedition-peak-link .stage-gauge-text strong { display:inline; }
+
+/* Bonus ouverts directement en plein écran (affiches, galeries du sommet) */
+#bonus-poster-dialog.bonus-fullscreen,
+#bonus-dialog.bonus-fullscreen,
+#everest-summit-dialog.bonus-fullscreen {
+  inset:0;
+  width:100vw;
+  max-width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  margin:0;
+  border:0;
+  border-radius:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#bonus-poster-dialog.bonus-fullscreen { padding:0; background:#0c2233; }
+#bonus-poster-dialog.bonus-fullscreen .bonus-poster-toolbar { z-index:1; }
+#bonus-poster-dialog.bonus-fullscreen .bonus-poster-large {
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+}
+.bonus-poster-date { display:block; color:var(--muted); font-size:.8rem; font-weight:700; }
+#bonus-dialog.bonus-fullscreen { padding:clamp(14px, 3vw, 28px) clamp(14px, 4vw, 48px); }
+#bonus-dialog.bonus-fullscreen > * { max-width:1100px; margin-left:auto; margin-right:auto; }
+#bonus-dialog.bonus-fullscreen .summit-gallery-figure img { height:clamp(220px, 68dvh, 900px); }
+#everest-summit-dialog.bonus-fullscreen .everest-summit-photos,
+#everest-summit-dialog.bonus-fullscreen .everest-summit-format { max-width:1100px; margin-left:auto; margin-right:auto; }

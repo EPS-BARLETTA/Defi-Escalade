@@ -40,11 +40,11 @@ export const bonus = [
     published: true,
     kind: 'Culture escalade',
     title: 'Les systèmes d’assurage',
-    intro: 'Reconnaître trois familles d’appareils.',
-    body: 'Les tubes comme le Reverso de Petzl freinent la corde par frottement. Sur le Smart de Mammut, le Click Up et l’ATC Pilot, la forme de l’appareil et le mousqueton contribuent au freinage. Sur le GRIGRI de Petzl et le BIRDIE de Beal, une came mobile pince la corde et aide à la bloquer. Quel que soit le système d’assurage, garde toujours une main sur le brin de vie et ne le lâche jamais. Le descendeur en huit se reconnaît à ses deux anneaux. Il freine la corde par frottement lors du rappel.',
+    intro: 'Reconnaître trois familles d’appareils, et un ancien système.',
+    body: 'Les tubes comme le Reverso de Petzl freinent la corde par frottement. Sur le Smart de Mammut, le Click Up et l’ATC Pilot, la forme de l’appareil et le mousqueton contribuent au freinage. Sur le GRIGRI de Petzl et le BIRDIE de Beal, une came mobile pince la corde et aide à la bloquer. Quel que soit le système d’assurage, garde toujours une main sur le brin de vie et ne le lâche jamais. Le descendeur en huit se reconnaît à ses deux anneaux. Longtemps utilisé pour assurer, il ne fait plus partie des systèmes recommandés. Il sert surtout au rappel.',
     image: {
-      src: '/materiel/bonus-1500m-assurage.webp?v=47',
-      alt: 'Affiche du palier des 1 500 m. Trois familles d’appareils illustrées par le Reverso orange, le Smart de Mammut et le GRIGRI orange. La fiche montre aussi un descendeur en huit et le geste commun, avec une main qui tient le brin de vie sous le Reverso.',
+      src: '/materiel/bonus-1500m-assurage.webp?v=48',
+      alt: 'Affiche du palier des 1 500 m. Trois familles d’appareils illustrées par le Reverso orange, le Smart de Mammut et le GRIGRI orange. La fiche présente aussi le descendeur en huit, un ancien système qui ne fait plus partie des systèmes recommandés, et le geste commun, avec une main qui tient le brin de vie sous le Reverso.',
       poster: true,
     },
     sources: [

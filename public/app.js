@@ -1,5 +1,5 @@
-import { bonus } from './bonus.js?v=26';
-import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=31';
+import { bonus } from './bonus.js?v=27';
+import { expeditionCover, expeditionOverview, expeditionPeak, expeditionDemoLinks, summitFlag, everestCover, everestBadge } from './expedition.js?v=32';
 import { stages } from './peaks.js?v=3';
 
 const goal = 4807;
@@ -177,6 +177,7 @@ function publicPage(demo = false) {
                 <circle id="pin" class="pin" cx="626" cy="687" r="6" hidden/>
                 ${summitFlag('summit-flag')}
               </svg>
+              <div class="map-waypoints" id="mountain-waypoints" aria-hidden="true"></div>
               <div class="map-bonus-stops" id="mountain-bonus-stops"></div>
               <span class="map-start-label">Départ Vauban</span>
             </div>
@@ -190,34 +191,30 @@ function publicPage(demo = false) {
             Photo de <a href="https://commons.wikimedia.org/wiki/File:Mont_Blanc_-_Go%C3%BBter_route.jpg">Christian / Camptocamp</a> (2012), adaptée pour le défi
             · <a href="https://creativecommons.org/licenses/by-sa/2.0/fr/">CC BY-SA 2.0 FR</a>
             <span class="map-bonus-hint" hidden>Touchez un repère « + » pour ouvrir son bonus.</span>
+            <details class="map-news">
+              <summary><span class="map-news-tag">Actualité</span> L’ancien refuge du Goûter</summary>
+              <p>L’ancien refuge a été démonté à l’été 2026 et redescendu par hélicoptère. Le refuge actuel, ouvert en 2013, est toujours sur l’itinéraire à 3 835 m.
+                <a href="https://www.saintgervais.com/mairie/actualites/reconstruction-de-l-ancien-refuge-du-gouter-une-premiere-mondiale-qui-entre-dans-sa-derniere-phase/">Saint-Gervais Mont-Blanc</a>
+              </p>
+            </details>
           </figcaption>
         </figure>
       </div>
     </section>
     <div class="wrap journey public-journey">
       <div class="expedition-transition" id="expedition-transition"></div>
-      <section class="journey-card route-card" aria-labelledby="waypoints-heading">
-        <div class="journey-heading"><h2 id="waypoints-heading">La voie royale</h2><span>Par le Goûter</span></div>
-        <p class="hint route-intro">La voie normale du Goûter se situe dans le massif du Mont-Blanc, entre la France, l’Italie et la Suisse.</p>
-        <ul class="waypoints">${[...waypoint].reverse().map(([at, title]) => `<li data-at="${at}"><span>${title}</span><small>${whole(at)} m</small></li>`).join('')}</ul>
-        <details class="route-note">
-          <summary>L’ancien refuge du Goûter</summary>
-          <p>L’ancien refuge a été démonté à l’été 2026 et redescendu par hélicoptère. Le refuge actuel, ouvert en 2013, est toujours sur l’itinéraire à 3 835 m.
-            <a href="https://www.saintgervais.com/mairie/actualites/reconstruction-de-l-ancien-refuge-du-gouter-une-premiere-mondiale-qui-entre-dans-sa-derniere-phase/">Saint-Gervais Mont-Blanc</a>
-          </p>
-        </details>
-      </section>
     </div>
     ${mapBonuses.length ? `<dialog id="bonus-dialog" aria-labelledby="bonus-title">
       <div class="hint" id="bonus-date"></div><h2 id="bonus-title"></h2>
       <form method="dialog" class="bonus-exit"><button aria-label="Quitter le bonus" autofocus>Quitter</button></form>
       <div id="bonus-content"></div>
     </dialog>
-    <dialog id="bonus-poster-dialog" aria-labelledby="bonus-poster-title">
+    <dialog id="bonus-poster-dialog" class="bonus-fullscreen" aria-labelledby="bonus-poster-title">
       <header class="bonus-poster-toolbar">
-        <h2 id="bonus-poster-title"></h2>
-        <form method="dialog"><button class="btn secondary" autofocus>Retour au bonus</button></form>
+        <div><span class="bonus-poster-date" id="bonus-poster-date"></span><h2 id="bonus-poster-title"></h2></div>
+        <form method="dialog"><button class="btn secondary" autofocus>Retour à la carte</button></form>
       </header>
+      <p class="visually-hidden" id="bonus-poster-story"></p>
       <img class="bonus-poster-large" alt="">
     </dialog>` : ''}`;
   const trail = main.querySelector('#trail');
@@ -253,10 +250,22 @@ function publicPage(demo = false) {
   const bonusContent = main.querySelector('#bonus-content');
   const posterDialog = main.querySelector('#bonus-poster-dialog');
   function openBonus(item) {
+    if (item.image?.poster) {
+      posterDialog.querySelector('#bonus-poster-date').textContent = whole(item.at) + ' m · ' + item.kind;
+      posterDialog.querySelector('#bonus-poster-title').textContent = item.title;
+      posterDialog.querySelector('#bonus-poster-story').textContent = item.body;
+      const largeImage = posterDialog.querySelector('.bonus-poster-large');
+      largeImage.src = item.image.src;
+      largeImage.alt = item.image.alt;
+      posterDialog.showModal();
+      posterDialog.scrollTop = 0;
+      return;
+    }
     main.querySelector('#bonus-date').textContent = whole(item.at) + ' m · ' + item.kind;
     main.querySelector('#bonus-title').textContent = item.title;
     const isPoster = Boolean(item.image?.poster);
     dialog.classList.toggle('has-summit-gallery', Boolean(item.slides));
+    dialog.classList.toggle('bonus-fullscreen', Boolean(item.slides));
     const story = node('p', item.body, isPoster || item.slides ? 'visually-hidden' : '');
     bonusContent.replaceChildren(story);
 
@@ -267,20 +276,6 @@ function publicPage(demo = false) {
       img.alt = item.image.alt;
       figure.append(img);
       if (item.image.caption) figure.append(node('figcaption', item.image.caption));
-      if (isPoster) {
-        const enlarge = node('button', 'Voir l’affiche en grand', 'btn secondary bonus-poster-link');
-        enlarge.type = 'button';
-        enlarge.addEventListener('click', () => {
-          posterDialog.querySelector('#bonus-poster-title').textContent = item.title;
-          const largeImage = posterDialog.querySelector('.bonus-poster-large');
-          largeImage.src = img.src;
-          largeImage.alt = img.alt;
-          posterDialog.showModal();
-          posterDialog.scrollTop = 0;
-        });
-        figure.classList.add('bonus-poster');
-        figure.append(enlarge);
-      }
       bonusContent.append(figure);
     }
     if (item.slides) bonusContent.append(createSummitGallery(item));
@@ -319,6 +314,23 @@ function publicPage(demo = false) {
     dialog.showModal();
     dialog.scrollTop = 0;
   }
+
+  // Étapes de la voie posées sur la photo. Seul le Nid d'Aigle reçoit une étiquette :
+  // les autres noms sont déjà écrits sur la photo. Les repères ne captent pas le toucher,
+  // les « + » des bonus restent au-dessus et cliquables.
+  const { width: mapWidth, height: mapHeight } = trail.ownerSVGElement.viewBox.baseVal;
+  const mapSteps = waypoint.filter(([at]) => at < goal).map(([at, title]) => {
+    const marker = node('span', '', 'map-waypoint');
+    const point = trail.getPointAtLength(routeLengthAt(at));
+    marker.style.left = (100 * point.x / mapWidth) + '%';
+    marker.style.top = (100 * point.y / mapHeight) + '%';
+    if (at === nidDAigle) {
+      marker.classList.add('map-waypoint--labelled');
+      marker.append(node('span', title + ' · ' + whole(at) + ' m', 'map-waypoint-name'));
+    }
+    main.querySelector('#mountain-waypoints').append(marker);
+    return { at, marker };
+  });
 
   const mapStops = mapBonuses.map(item => {
     const button = node('button', '+', 'map-bonus-stop');
@@ -380,13 +392,7 @@ function publicPage(demo = false) {
     trail.style.strokeDashoffset = distance - length;
     for (const { at, button } of mapStops) button.hidden = meters < at;
     main.querySelector('.map-bonus-hint').hidden = !mapStops.some(stop => meters >= stop.at);
-    const steps = [...main.querySelectorAll('.waypoints li')];
-    const nextStep = steps.findLast((step) => Number(step.dataset.at) > meters);
-    steps.forEach((step) => {
-      step.dataset.done = meters >= Number(step.dataset.at);
-      if (step === nextStep) step.setAttribute('aria-current', 'step');
-      else step.removeAttribute('aria-current');
-    });
+    for (const { at, marker } of mapSteps) marker.dataset.done = meters >= at;
   }
   if (demo) {
     const select = main.querySelector('#demo-altitude');

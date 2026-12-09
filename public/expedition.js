@@ -481,20 +481,17 @@ export function expeditionPeak(main, api, stage, params, createSummitGallery) {
     <dialog class="expedition-bonus" aria-labelledby="expedition-bonus-title">
       <h2 id="expedition-bonus-title"></h2>
       <p></p>
-      ${bonuses.some(item => item.poster) ? `<figure class="bonus-photo bonus-poster" hidden>
-        <img alt="">
-        <button type="button" class="btn secondary bonus-poster-link">Voir l’affiche en grand</button>
-      </figure>` : ''}
       <form method="dialog"><button class="btn secondary" autofocus>Retour à la carte</button></form>
     </dialog>
-    ${bonuses.some(item => item.poster) ? `<dialog id="bonus-poster-dialog" aria-labelledby="bonus-poster-title">
+    ${bonuses.some(item => item.poster) ? `<dialog id="bonus-poster-dialog" class="bonus-fullscreen" aria-labelledby="bonus-poster-title">
       <header class="bonus-poster-toolbar">
         <h2 id="bonus-poster-title"></h2>
-        <form method="dialog"><button class="btn secondary" autofocus>Retour au bonus</button></form>
+        <form method="dialog"><button class="btn secondary" autofocus>Retour à la carte</button></form>
       </header>
+      <p class="visually-hidden" id="bonus-poster-story"></p>
       <img class="bonus-poster-large" alt="">
     </dialog>` : ''}
-    ${stage.id === 'everest' ? `<dialog id="everest-summit-dialog" aria-labelledby="everest-summit-title">
+    ${stage.id === 'everest' ? `<dialog id="everest-summit-dialog" class="bonus-fullscreen" aria-labelledby="everest-summit-title">
       <header class="bonus-poster-toolbar">
         <h2 id="everest-summit-title">Au sommet de l’Everest</h2>
         <form method="dialog"><button class="btn secondary" autofocus>Retour au parcours</button></form>
@@ -535,31 +532,24 @@ export function expeditionPeak(main, api, stage, params, createSummitGallery) {
   }
   const dialog = main.querySelector('.expedition-bonus');
   const markers = [...main.querySelectorAll('[data-landmark]')];
-  const posterPreview = dialog.querySelector('.bonus-poster');
   const posterDialog = main.querySelector('#bonus-poster-dialog');
-  if (posterPreview) {
-    posterPreview.querySelector('button').addEventListener('click', () => {
-      posterDialog.querySelector('h2').textContent = dialog.querySelector('h2').textContent;
-      const poster = posterDialog.querySelector('img');
-      poster.src = posterPreview.querySelector('img').src;
-      poster.alt = dialog.querySelector('p').textContent;
-      posterDialog.showModal();
-      posterDialog.scrollTop = 0;
-    });
-  }
   markers.forEach(button => {
     const index = Number(button.dataset.landmark);
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-disabled') === 'true') return;
       const item = bonuses[index];
-      dialog.querySelector('h2').textContent = item.title ?? item.label;
-      const story = dialog.querySelector('p');
-      story.textContent = item.body;
-      story.classList.toggle('visually-hidden', Boolean(item.poster));
-      if (posterPreview) {
-        posterPreview.hidden = !item.poster;
-        if (item.poster) posterPreview.querySelector('img').src = item.poster;
+      if (item.poster) {
+        posterDialog.querySelector('h2').textContent = item.title ?? item.label;
+        posterDialog.querySelector('#bonus-poster-story').textContent = item.body;
+        const poster = posterDialog.querySelector('img');
+        poster.src = item.poster;
+        poster.alt = item.body;
+        posterDialog.showModal();
+        posterDialog.scrollTop = 0;
+        return;
       }
+      dialog.querySelector('h2').textContent = item.title ?? item.label;
+      dialog.querySelector('p').textContent = item.body;
       dialog.showModal();
     });
   });
