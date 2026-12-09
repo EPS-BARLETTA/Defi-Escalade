@@ -8,6 +8,8 @@ const main = document.querySelector('#main');
 const format = new Intl.NumberFormat('fr-FR');
 const whole = (value) => format.format(value);
 const routesText = (count) => whole(count) + (count === 1 ? ' voie' : ' voies');
+// Côté de l'étiquette sur la photo du Mont-Blanc (étapes sans étiquette : nom lisible sur la photo).
+const waypointLabels = { 2372: 'below-left', 3167: 'right', 3835: 'above-left', 4362: 'below-left' };
 const waypoint = [
   [nidDAigle, 'Nid d’Aigle'],
   [3167, 'Refuge de Tête Rousse'],
@@ -315,18 +317,21 @@ function publicPage(demo = false) {
     dialog.scrollTop = 0;
   }
 
-  // Étapes de la voie posées sur la photo. Seul le Nid d'Aigle reçoit une étiquette :
-  // les autres noms sont déjà écrits sur la photo. Les repères ne captent pas le toucher,
-  // les « + » des bonus restent au-dessus et cliquables.
+  // Étapes de la voie posées sur la photo. Les noms en blanc de la photo se lisent mal :
+  // le Nid d'Aigle, les refuges et l'abri Vallot reçoivent une étiquette, placée du côté
+  // qui laisse libres les « + » des bonus. Le Dôme du Goûter est déjà lisible sur la photo.
+  // Les repères ne captent pas le toucher : les « + » restent au-dessus et cliquables.
   const { width: mapWidth, height: mapHeight } = trail.ownerSVGElement.viewBox.baseVal;
   const mapSteps = waypoint.filter(([at]) => at < goal).map(([at, title]) => {
     const marker = node('span', '', 'map-waypoint');
     const point = trail.getPointAtLength(routeLengthAt(at));
     marker.style.left = (100 * point.x / mapWidth) + '%';
     marker.style.top = (100 * point.y / mapHeight) + '%';
-    if (at === nidDAigle) {
-      marker.classList.add('map-waypoint--labelled');
-      marker.append(node('span', title + ' · ' + whole(at) + ' m', 'map-waypoint-name'));
+    const place = waypointLabels[at];
+    if (place) {
+      const name = node('span', title + ' · ' + whole(at) + ' m', 'map-waypoint-name');
+      name.dataset.place = place;
+      marker.append(name);
     }
     main.querySelector('#mountain-waypoints').append(marker);
     return { at, marker };

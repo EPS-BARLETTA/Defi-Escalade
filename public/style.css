@@ -498,8 +498,6 @@ a.btn { display:inline-flex; align-items:center; text-decoration:none; }
 .map-waypoint[data-done="true"] { background:#c8f68a; border-color:#14283a; }
 .map-waypoint-name {
   position:absolute;
-  top:calc(50% + 20px);
-  right:calc(50% - 2px);
   white-space:nowrap;
   padding:.2rem .4rem;
   border-radius:.3rem;
@@ -509,8 +507,13 @@ a.btn { display:inline-flex; align-items:center; text-decoration:none; }
   font-size:clamp(.65rem,1.3vw,.82rem);
   font-weight:700;
 }
+.map-waypoint-name[data-place="below-left"] { top:calc(50% + 20px); right:calc(50% - 2px); }
+.map-waypoint-name[data-place="above-left"] { bottom:calc(50% + 10px); right:calc(50% - 8px); white-space:normal; width:max-content; max-width:7.5rem; line-height:1.2; text-align:right; }
+.map-waypoint-name[data-place="right"] { top:50%; left:calc(50% + 12px); transform:translateY(-50%); }
 @media (max-width:560px) {
-  .map-waypoint-name { white-space:normal; width:max-content; max-width:72px; line-height:1.15; text-align:right; }
+  .map-waypoint-name { white-space:normal; width:max-content; max-width:90px; line-height:1.15; }
+  .map-waypoint-name[data-place="below-left"] { text-align:right; }
+  .map-waypoint-name[data-place="above-left"] { max-width:70px; }
 }
 .map-news { margin-top:10px; color:#e4f0f5; font-size:.9rem; }
 .map-news summary { cursor:pointer; font-weight:700; }

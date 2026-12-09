@@ -351,3 +351,6 @@
 #bonus-dialog.bonus-fullscreen .summit-gallery-figure img { height:clamp(220px, 68dvh, 900px); }
 #everest-summit-dialog.bonus-fullscreen .everest-summit-photos,
 #everest-summit-dialog.bonus-fullscreen .everest-summit-format { max-width:1100px; margin-left:auto; margin-right:auto; }
+
+/* Everest : le « + » n'apparaît qu'une fois le bonus débloqué. Avant, l'étape reste un simple point. */
+.expedition-landmark[aria-disabled=true] .expedition-landmark-dot { width:12px; height:12px; color:transparent; font-size:0; }
