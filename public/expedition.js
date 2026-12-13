@@ -50,7 +50,10 @@ export function expeditionCover(main, api, montBlancLogo) {
           ${montBlancLogo()}
           ${everestBadge()}
         </div>
-        <a href="/prof">Espace professeur</a>
+        <div class="expedition-footer-end">
+          <img class="expedition-signature" src="/logo-anime.svg?v=1" width="26" height="26" alt="">
+          <a href="/prof">Espace professeur</a>
+        </div>
       </footer>
     </div>`;
   function update(meters) {

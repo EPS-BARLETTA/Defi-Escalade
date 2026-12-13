@@ -43,7 +43,8 @@
 .expedition-current-tag{position:absolute;right:10px;top:10px;font-size:.52rem;color:#ff91c4;font-weight:850;letter-spacing:.06em}
 .expedition-footer{display:grid;gap:16px;padding-top:23px}
 .expedition-footer-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:10px}
-.expedition-footer > a{justify-self:end}
+.expedition-footer-end{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.expedition-signature{display:block;width:26px;height:26px;padding:5px;box-sizing:content-box;border-radius:50%;background:#f4f7f8;opacity:.85}
 .expedition-footer .challenge-logo{width:min(170px,100%);padding:6px;border-radius:5px;background:#f4f7f8}
 .expedition-footer a{color:#c5d6e0;font-size:.8rem}
 @keyframes expedition-climb{0%,8%{stroke-dashoffset:100}65%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}

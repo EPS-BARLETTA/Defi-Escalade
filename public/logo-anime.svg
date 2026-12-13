@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-420 -420 840 840">
+  <style>
+    .half { fill:none; stroke-width:255; stroke-linecap:butt; stroke-dasharray:100 100; stroke-dashoffset:100;
+            animation-duration:5s; animation-iteration-count:infinite; animation-timing-function:cubic-bezier(.65,0,.35,1); }
+    .left  { stroke:#453A39; animation-name:left; }
+    .right { stroke:#9D8C82; animation-name:right; }
+    @keyframes left  { 0% {stroke-dashoffset:100} 20% {stroke-dashoffset:0} 50% {stroke-dashoffset:0} 70% {stroke-dashoffset:-100} 100% {stroke-dashoffset:-100} }
+    @keyframes right { 0% {stroke-dashoffset:100} 20% {stroke-dashoffset:100} 40% {stroke-dashoffset:0} 70% {stroke-dashoffset:0} 90% {stroke-dashoffset:-100} 100% {stroke-dashoffset:-100} }
+    @media (prefers-reduced-motion: reduce) { .half { animation:none; stroke-dashoffset:0; } }
+  </style>
+  <defs>
+    <mask id="fente" maskUnits="userSpaceOnUse" x="-420" y="-420" width="840" height="840">
+      <rect x="-420" y="-420" width="840" height="840" fill="#fff"/>
+      <rect x="-21.5" y="-420" width="43" height="840" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#fente)">
+    <!-- moitié gauche : du haut vers le bas en passant par la gauche -->
+    <path class="half left"  pathLength="100" d="M0,-266.5 A266.5,266.5 0 0 0 0,266.5"/>
+    <!-- moitié droite : du bas vers le haut en passant par la droite -->
+    <path class="half right" pathLength="100" d="M0,266.5 A266.5,266.5 0 0 0 0,-266.5"/>
+  </g>
+</svg>
