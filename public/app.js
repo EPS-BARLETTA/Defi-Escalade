@@ -169,7 +169,7 @@ function publicPage(demo = false) {
         <figure class="figure">
           <div class="photo">
             <div class="map-image">
-              <img src="/voie-du-gouter.webp" width="1500" height="1215" alt="Photo annotée de la voie du Goûter, de la cabane des Rognes au sommet du Mont Blanc.">
+              <img src="/voie-du-gouter.webp?v=2" width="1500" height="1215" alt="Photo annotée de la voie du Goûter, de la cabane des Rognes au sommet du Mont Blanc.">
               <div class="map-approach-extension" aria-hidden="true"></div>
               <svg viewBox="0 0 720 713" preserveAspectRatio="none" aria-hidden="true">
                 <path class="route-guide" d="${approachPath}"/>
