@@ -355,3 +355,5 @@
 
 /* Everest : le « + » n'apparaît qu'une fois le bonus débloqué. Avant, l'étape reste un simple point. */
 .expedition-landmark[aria-disabled=true] .expedition-landmark-dot { width:12px; height:12px; color:transparent; font-size:0; }
+
+.expedition-identity img.identity-anim{border-radius:50%;background:#fbfaf9;box-shadow:0 1px 6px #0006}

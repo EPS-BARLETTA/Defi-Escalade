@@ -10,7 +10,7 @@ export function expeditionCover(main, api, montBlancLogo) {
     <div class="expedition-sky" aria-hidden="true"><div class="expedition-glow"></div><div class="expedition-stars"></div></div>
     <div class="expedition-shell">
       <header class="expedition-header">
-        <div class="expedition-identity"><img src="/logo-as-vauban.png" alt="" width="58" height="58"><span>AS ESCALADE <small>LYCÉE VAUBAN · LUXEMBOURG</small></span></div>
+        <div class="expedition-identity"><img class="identity-anim" src="/logo-vauban-as.svg?v=1" alt="" width="53" height="53"><span>AS ESCALADE <small>LYCÉE VAUBAN · LUXEMBOURG</small></span></div>
         <span class="expedition-edition">UNE EXPÉDITION COLLECTIVE</span>
       </header>
       <section class="expedition-stage" aria-labelledby="expedition-title">
